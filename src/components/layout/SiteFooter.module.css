@@ -4,10 +4,8 @@
 }
 
 .inner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 10fr);
   gap: 16px 48px;
   padding-block: 32px 44px;
 }
@@ -20,9 +18,8 @@
 }
 
 .links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 28px;
+  columns: 4 180px;
+  column-gap: 28px;
   margin: 0;
 }
 
@@ -41,14 +38,12 @@
 
 @media (max-width: 767px) {
   .inner {
-    flex-direction: column;
-    align-items: flex-start;
+    grid-template-columns: minmax(0, 1fr);
     padding-block: 28px 36px;
   }
 
   .links {
-    flex-direction: column;
-    gap: 4px;
+    columns: 2;
   }
 
   .link {

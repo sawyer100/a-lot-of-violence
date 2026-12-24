@@ -103,17 +103,17 @@ export function AboutPage() {
         </ol>
       </Section>
 
-      <Section id="about-both" title="Using both modules">
+      <Section id="about-both" title="Using more than one">
         <p>
-          The modules are separate scripts and neither depends on the other. {site.platform} does not guarantee
+          The scripts are separate and none of them depend on each other. {site.platform} does not guarantee
           the order scripts run in, so each one is built to work alone.
         </p>
         <p>
-          If both activate for the same reply, both notes are added and the token cost adds up. Calm scenes
-          cost nothing, because neither module adds a note.
+          If several wake up for the same reply, every note is added and the token cost adds up. Calm scenes cost
+          almost nothing. Hands Off Me is the exception: it always adds a short rule.
         </p>
         <p>
-          <RichText text="If the scenario contains a marker such as `[CONTEXT BUDGET: per_script=120]`, both modules keep to that smaller budget. The lowest value they accept is 80." />
+          <RichText text="If the scenario contains a marker such as `[CONTEXT BUDGET: per_script=120]`, the scripts that support it keep to that smaller budget. The lowest value they accept is 80." />
         </p>
       </Section>
 
@@ -144,8 +144,8 @@ export function AboutPage() {
 
       <Section id="about-scope" title="Scope">
         <p>
-          Both scripts supply narrative background for fiction. Equipment entries cover identification,
-          provenance and appearance. Action beats stay at story level. Neither script gives real-world
+          The scripts supply narrative background for fiction. Equipment entries cover identification,
+          provenance and appearance. Action beats stay at story level. No script gives real-world
           instructions for harming a person.
         </p>
       </Section>

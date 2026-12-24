@@ -17,10 +17,10 @@ export function InstallGuide({ module }: { module: ModuleDefinition }) {
               <span className={styles.number} aria-hidden="true">
                 {index + 1}
               </span>
-              <h2 className={styles.title}>
+              <h3 className={styles.title}>
                 <span className="visually-hidden">Step {index + 1}: </span>
                 {step.title}
-              </h2>
+              </h3>
             </div>
             <div className={styles.content}>
               <StepBlocks blocks={step.blocks} script={module.script} />
@@ -30,9 +30,9 @@ export function InstallGuide({ module }: { module: ModuleDefinition }) {
       </ol>
 
       <section className={styles.complete} aria-labelledby="complete-title">
-        <h2 id="complete-title" className={styles.banner}>
+        <h3 id="complete-title" className={styles.banner}>
           Installation complete
-        </h2>
+        </h3>
         <p>
           {module.name} now runs before every reply. {module.completeNote}
         </p>

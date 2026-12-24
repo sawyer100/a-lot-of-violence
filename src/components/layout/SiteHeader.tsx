@@ -10,11 +10,14 @@ interface SiteHeaderProps {
   pathname: string
 }
 
-/*
- * A red bar with everything on it in black: the logo, About and the
- * repository, and nothing else. Scripts are reached from the catalogue on the
- * home page, so the bar stays the same size however many are added.
- */
+const LINKS = [
+  { to: paths.catalogue, label: 'Scripts' },
+  { to: paths.prompts, label: 'Prompts' },
+  { to: paths.calculator, label: 'Calculator' },
+  { to: paths.about, label: 'About' },
+]
+
+/** A red bar with everything on it in black: the logo, the main pages and the repository. */
 export function SiteHeader({ pathname }: SiteHeaderProps) {
   return (
     <header className={styles.header}>
@@ -27,14 +30,17 @@ export function SiteHeader({ pathname }: SiteHeaderProps) {
           <span className={styles.brandFor}>for {site.platform}</span>
         </Link>
 
-        <nav aria-label="Main">
-          <Link
-            to={paths.about}
-            className={styles.navLink}
-            aria-current={pathname === paths.about ? 'page' : undefined}
-          >
-            About
-          </Link>
+        <nav aria-label="Main" className={styles.nav}>
+          {LINKS.map((link) => (
+            <Link
+              key={link.to}
+              to={link.to}
+              className={styles.navLink}
+              aria-current={pathname === link.to ? 'page' : undefined}
+            >
+              {link.label}
+            </Link>
+          ))}
         </nav>
 
         <a className={styles.repo} href={site.repoUrl} target="_blank" rel="noreferrer">

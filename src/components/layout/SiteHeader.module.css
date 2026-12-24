@@ -71,6 +71,10 @@
 
 /* Navigation */
 
+.nav {
+  display: flex;
+}
+
 .navLink {
   position: relative;
   display: flex;
@@ -126,6 +130,40 @@
 
 .repoArrow {
   font-size: 0.85em;
+}
+
+@media (max-width: 899px) {
+  .brandFor {
+    display: none;
+  }
+
+  .navLink {
+    padding: 0 9px;
+  }
+
+  .navLink::after {
+    inset-inline: 9px;
+  }
+}
+
+@media (max-width: 639px) {
+  .inner {
+    --bar-text: 0.8125rem;
+    gap: 4px;
+  }
+
+  /* The logo is enough on a phone, and the calculator has its own block on the home page. */
+  .brandName {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .navLink[href='#/calculator'] {
+    display: none;
+  }
 }
 
 @media (max-width: 559px) {

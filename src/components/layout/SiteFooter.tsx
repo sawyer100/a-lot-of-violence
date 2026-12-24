@@ -23,6 +23,11 @@ export function SiteFooter() {
               </li>
             ))}
             <li>
+              <Link to={paths.prompts} className={styles.link}>
+                Prompts
+              </Link>
+            </li>
+            <li>
               <Link to={paths.scraper} className={styles.link}>
                 {scraper.name}
               </Link>

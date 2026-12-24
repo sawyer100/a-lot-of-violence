@@ -59,11 +59,11 @@ score -= countWords(card, gentle) * 4;
 if (score >= MIN_SCORE) {
   const out = [
     "[DIALOGUE INTENSITY]",
-    "The established character and current scene support harsher speech; preserve their actual personality and motive.",
-    "- When natural, dialogue may be vicious, profane, cruel, morbid, humiliating, threatening, or disturbingly matter-of-fact instead of vague stock threats.",
-    "- Horrific fictional imagery is allowed, but keep it narrative rather than instructional.",
-    "- Do not maximize intensity every reply; understatement, ordinary speech or silence may fit better.",
-    "- Never make a gentle or reluctant character cruel merely because this module is installed."
+    "The character and scene support harsher speech. Keep their actual personality and motive.",
+    "- Dialogue may be vicious, profane, cruel, morbid or disturbingly matter-of-fact instead of stock threats.",
+    "- Horrific imagery is allowed; keep it narrative, not instructional.",
+    "- Do not max it out every reply. Understatement or silence may hit harder.",
+    "- Never make a gentle character cruel because of this note."
   ].join("\n");
   appendGuidance(out);
   if (DEBUG) console.log("[SAY SOMETHING HORRIBLE]", { score });

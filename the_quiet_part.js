@@ -57,11 +57,11 @@ let score = reserveScore + pressureScore - countWords(card, talkative) * 4;
 if (reserveScore >= 3 && pressureScore >= 3 && score >= MIN_SCORE) {
   const out = [
     "[THE QUIET PART]",
-    "For this guarded character under meaningful pressure, silence and withholding are valid actions; a question need not produce a complete truthful explanation.",
-    "- When fitting, they may pause, refuse, evade, lie, answer incompletely or mundanely, observe, leave, or permit a misunderstanding.",
-    "- Private motives need not be exposed merely because another character asks.",
-    "- Let silence reflect the actual state: anger, fear, shock, calculation, contempt, uncertainty or withdrawal.",
-    "- Do not force mystery onto open characters or use silence to stall every scene."
+    "For this guarded character under pressure, silence and withholding are valid. A question need not get a full, true answer.",
+    "- They may pause, refuse, evade, lie, answer partly, leave, or allow a misunderstanding.",
+    "- Private motives need not be exposed because someone asked.",
+    "- Let silence reflect the real state: anger, fear, shock, contempt or doubt.",
+    "- Do not stall every scene with it."
   ].join("\n");
   appendGuidance(out);
   if (DEBUG) console.log("[THE QUIET PART]", { score });

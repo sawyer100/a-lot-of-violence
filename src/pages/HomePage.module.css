@@ -44,7 +44,14 @@
   color: var(--ink);
 }
 
+@media (min-width: 900px) {
+  .hero {
+    --room: min(54vw, var(--container) * 0.6);
+  }
+}
+
 .inner {
+  position: relative;
   padding-block: var(--pad);
 }
 
@@ -59,6 +66,36 @@
   user-select: none;
   transform: perspective(calc(var(--depth) * 1em)) rotateY(var(--tilt));
   transform-origin: 0 50%;
+}
+
+/* The pitch sits in the empty red corner. Phones get it under the headline. */
+.pitch {
+  position: absolute;
+  right: 0;
+  bottom: clamp(24px, 4vw, 48px);
+  display: grid;
+  justify-items: start;
+  gap: 22px;
+  width: min(34ch, 38%);
+  font-size: clamp(1.125rem, 1.5vw, 1.5rem);
+  font-weight: 700;
+  font-stretch: 88%;
+  line-height: 1.25;
+}
+
+.pitchButton,
+.pitchButton:hover {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--text);
+}
+
+.pitchButton:hover {
+  color: var(--accent-bright);
+}
+
+.hero :focus-visible {
+  outline-color: var(--ink);
 }
 
 .line {
@@ -125,6 +162,21 @@
 
 .promiseRow dd {
   color: var(--text-muted);
+}
+
+@media (max-width: 899px) {
+  .hero {
+    height: auto;
+    min-height: min(var(--hero-h), 560px);
+  }
+
+  .pitch {
+    position: static;
+    width: auto;
+    max-width: 34ch;
+    margin-top: 28px;
+    padding-bottom: 20px;
+  }
 }
 
 @media (max-width: 1023px) {

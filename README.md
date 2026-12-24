@@ -66,6 +66,23 @@ The script starts with `"use worker";`, guards writable context fields, reads `c
 
 `scene_aftermath.js` keeps consequences the story already established (injuries, pain, exhaustion, ruined clothing, a wrecked room) true in later replies, and lets them recover only as fast as narrated time, treatment and rest allow. It never starts violence, invents an injury or worsens one, and it stays silent in a calm chat. It uses at most about 160 tokens, or 100 when Bloodloss or No Clean Fights already added a note. Install it the same way as the other scripts; the website has a guided page for it.
 
+## newer scripts
+
+| file | what it does |
+|---|---|
+| `hands_off_me.js` | bot stops playing your character |
+| `you_werent_there.js` | characters only know what they saw or heard |
+| `world_doesnt_wait.js` | stuff still happens when u send two words |
+| `talk_like_a_person.js` | no more speeches |
+| `raw_cut.js` | cuts purple prose and dash spam |
+| `gravity_still_works.js` | full hands, locked doors, things fall |
+| `hold_it_there.js` | tension doesnt get solved in one reply |
+| `grudge_ledger.js` | people remember what u did |
+| `somebody_heard_that.js` | bystanders notice |
+| `count_your_bullets.js` | ammo runs out |
+
+the first 7 and the prompts page come from [akkuns prompts](https://asd-58.gitbook.io/akkun-prompts), rewritten.
+
 ## The Ripper
 
 A reader that turns script and lorebook data you already have into one clean list of entries: JSON exports, JavaScript lorebooks (read, never run), plain text notes and assembled prompts. It works only on text you give it. It does not log in, fetch anything, or read credentials.
@@ -89,7 +106,7 @@ npm run test:dialogue    # dialogue modules
 
 A guided installation site for the modules lives in `src/` (React, TypeScript, Vite). Pushing to `main` builds and deploys it to GitHub Pages through `.github/workflows/pages.yml`:
 
-<https://sawyer100.github.io/medieval-torture-and-violence-scripts/>
+<https://sawyer100.github.io/a-lot-of-violence/>
 
 ```sh
 npm install

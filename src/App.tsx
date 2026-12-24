@@ -10,6 +10,7 @@ import { CataloguePage } from './pages/CataloguePage'
 import { HomePage } from './pages/HomePage'
 import { ModulePage } from './pages/ModulePage'
 import { NotFoundPage } from './pages/NotFoundPage'
+import { PromptsPage } from './pages/PromptsPage'
 import { RipperPage } from './pages/RipperPage'
 import { ScraperPage } from './pages/ScraperPage'
 import { useHashPath } from './router/hashRouter'
@@ -50,6 +51,7 @@ export default function App() {
   else if (pathname === paths.ripper) page = <RipperPage />
   else if (pathname === paths.calculator) page = <CalculatorPage />
   else if (pathname === paths.catalogue) page = <CataloguePage />
+  else if (pathname === paths.prompts) page = <PromptsPage />
   else if (activeModule) page = <ModulePage module={activeModule} />
   else page = <NotFoundPage />
 
