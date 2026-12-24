@@ -1,5 +1,5 @@
 /** Site-wide names and links. Rename the project here. */
-const repoUrl = 'https://github.com/sawyer100/medieval-torture-and-violence-scripts'
+const repoUrl = 'https://github.com/sawyer100/a-lot-of-violence'
 
 export const site = {
   name: 'VIOLENCE!',
