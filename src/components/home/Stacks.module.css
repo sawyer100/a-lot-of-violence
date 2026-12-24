@@ -1,0 +1,125 @@
+.stacks {
+  margin-top: var(--section-gap);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5.6vw, 5.25rem);
+  font-weight: 400;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+.list {
+  margin: clamp(28px, 4vw, 48px) 0 0;
+}
+
+.stack {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 5fr) minmax(0, 5fr) auto;
+  gap: 16px clamp(20px, 3vw, 44px);
+  align-items: center;
+  padding-block: 20px;
+  border-top: 1px solid var(--line-strong);
+}
+
+.stack:last-child {
+  border-bottom: 1px solid var(--line-strong);
+}
+
+/* The images of the stack, sliced side by side. They light up with the row. */
+.strip {
+  display: flex;
+  height: 96px;
+  overflow: hidden;
+}
+
+.strip img {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) brightness(0.8);
+  transition:
+    flex-grow 420ms var(--ease-out),
+    filter var(--dur) ease;
+}
+
+.stack:hover .strip img,
+.stack:focus-within .strip img {
+  filter: none;
+}
+
+.strip img:hover {
+  flex-grow: 3;
+}
+
+.name {
+  font-size: 1.375rem;
+  font-weight: 760;
+  font-stretch: 84%;
+}
+
+.blurb {
+  max-width: 40ch;
+  margin-top: 6px;
+  color: var(--text-muted);
+}
+
+.scripts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 20px;
+}
+
+.script {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+  transition: color var(--dur-fast) ease;
+}
+
+.script:hover {
+  color: var(--accent-bright);
+}
+
+.cost {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 1023px) {
+  .stack {
+    grid-template-columns: 140px minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .scripts,
+  .cost {
+    grid-column: 2;
+  }
+
+  .cost {
+    justify-self: start;
+  }
+}
+
+@media (max-width: 639px) {
+  .stack {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .scripts,
+  .cost {
+    grid-column: 1;
+  }
+
+  .script {
+    min-height: 44px;
+  }
+}

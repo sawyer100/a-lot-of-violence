@@ -14,7 +14,7 @@ export function CalculatorTeaser() {
         </div>
         <div >
           <p className={styles.blurb}>
-            Choose scripts, set ur context window & generation settings, then estimate what the it costs before you use it.
+            Pick your scripts, set ur context window and see what the whole stack costs before you use it.
           </p>
           <Button href={toHref(paths.calculator)} size="lg" className={styles.cta}>
             CALCULATE

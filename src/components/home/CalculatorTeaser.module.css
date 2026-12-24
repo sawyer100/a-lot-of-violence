@@ -63,7 +63,7 @@
   padding-left: clamp(0px, 3vw, 38px);
   border-left: 1px solid var(--line-strong);
 }
-.blurb { max-width: 36ch; font: 400 1rem/1.65 var(--font-sans); color: var(--text-muted); }
+.blurb { max-width: 36ch; margin-bottom: 24px; font: 400 1rem/1.65 var(--font-sans); color: var(--text-muted); }
 .cta { font-family: var(--font-sans); font-weight: 700; }
 .cta:hover svg { transform: translateX(4px); }
 @media (max-width: 899px) {

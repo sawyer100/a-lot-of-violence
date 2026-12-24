@@ -1,5 +1,6 @@
 import { useState, type PointerEvent } from 'react'
 import { catalogueImage } from '../../data/catalogueImages'
+import { impactProfileBySlug, type ImpactDomain } from '../../data/impactProfiles'
 import { modules } from '../../data/modules'
 import { Link } from '../../router/Link'
 import { paths } from '../../router/paths'
@@ -8,8 +9,24 @@ import { ArrowRightIcon } from '../ui/icons'
 import styles from './Catalogue.module.css'
 
 /** Keep the home page compact; the full catalogue lives on the script pages. */
-const HOME_LIMIT = 6
+const HOME_PICKS = [
+  'hands-off-me',
+  'violence-and-shit',
+  'youre-cooked',
+  'you-werent-there',
+  'stop-fucking-smirking',
+  'count-your-bullets',
+]
 const PAGE_SIZE = 9
+
+const FILTERS: Array<{ id: ImpactDomain; label: string }> = [
+  { id: 'violence', label: 'Violence' },
+  { id: 'continuity', label: 'Continuity' },
+  { id: 'dialogue', label: 'Dialogue' },
+  { id: 'intent', label: 'Motives' },
+  { id: 'style', label: 'Writing' },
+  { id: 'pacing', label: 'Pacing' },
+]
 
 /*
  * Leans a tile toward the pointer. The position goes straight into CSS
@@ -34,19 +51,62 @@ function settle(event: PointerEvent<HTMLLIElement>) {
  */
 export function Catalogue({ showAll = false }: { showAll?: boolean }) {
   const [page, setPage] = useState(1)
-  const pageCount = Math.ceil(modules.length / PAGE_SIZE)
+  const [search, setSearch] = useState('')
+  const [filter, setFilter] = useState<ImpactDomain | null>(null)
+
+  const wanted = search.trim().toLowerCase()
+  const matching = modules.filter((module) => {
+    if (filter && !impactProfileBySlug.get(module.slug)?.domains.includes(filter)) return false
+    return `${module.name} ${module.blurb} ${module.tagline}`.toLowerCase().includes(wanted)
+  })
+  const pageCount = Math.ceil(matching.length / PAGE_SIZE)
   const currentPage = Math.min(page, Math.max(1, pageCount))
   const visible = showAll
-    ? modules.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE)
-    : modules.slice(0, HOME_LIMIT)
+    ? matching.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE)
+    : HOME_PICKS.map((slug) => modules.find((module) => module.slug === slug)).filter((module) => module !== undefined)
 
   function goToPage(nextPage: number) {
     setPage(Math.max(1, Math.min(nextPage, pageCount)))
+    window.scrollTo(0, 0)
   }
 
   return (
     <section className={styles.catalogue} aria-label="Catalogue">
       <div className="container">
+        {showAll && (
+          <div className={styles.tools}>
+            <label className={styles.search}>
+              <span>Search scripts</span>
+              <input
+                type="search"
+                value={search}
+                onChange={(event) => {
+                  setSearch(event.target.value)
+                  setPage(1)
+                }}
+              />
+            </label>
+            <div className={styles.filters} role="group" aria-label="Filter by what it changes">
+              {FILTERS.map(({ id, label }) => (
+                <button
+                  key={id}
+                  type="button"
+                  aria-pressed={filter === id}
+                  onClick={() => {
+                    setFilter(filter === id ? null : id)
+                    setPage(1)
+                  }}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+            <p className={styles.count} role="status">
+              {matching.length === 0 ? 'Nothing matches that.' : `${matching.length} script${matching.length === 1 ? '' : 's'}`}
+            </p>
+          </div>
+        )}
+
         <ul role="list" className={styles.grid}>
           {visible.map((module) => {
             const image = catalogueImage(module.slug)
@@ -92,10 +152,10 @@ export function Catalogue({ showAll = false }: { showAll?: boolean }) {
           </nav>
         )}
 
-        {!showAll && modules.length > HOME_LIMIT && (
+        {!showAll && modules.length > HOME_PICKS.length && (
           <div className={styles.more}>
             <Button href={`#${paths.catalogue}`} variant="secondary" size="lg">
-              View all
+              See all {modules.length}
             </Button>
           </div>
         )}
