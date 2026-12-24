@@ -12,6 +12,16 @@ import { stopSmirking } from './stopSmirking'
 import { youreCooked } from './youreCooked'
 import { physicalMomentum } from './physicalMomentum'
 import { godcomplex } from './godcomplex'
+import { handsOffMe } from './handsOffMe'
+import { youWerentThere } from './youWerentThere'
+import { worldDoesntWait } from './worldDoesntWait'
+import { talkLikeAPerson } from './talkLikeAPerson'
+import { rawCut } from './rawCut'
+import { gravityStillWorks } from './gravityStillWorks'
+import { holdItThere } from './holdItThere'
+import { grudgeLedger } from './grudgeLedger'
+import { somebodyHeardThat } from './somebodyHeardThat'
+import { countYourBullets } from './countYourBullets'
 
 /*
  * The module registry. The home page, navigation, routes and documentation
@@ -37,6 +47,16 @@ export const modules: ModuleDefinition[] = [
   extremeViolence,
   physicalMomentum,
   godcomplex,
+  handsOffMe,
+  youWerentThere,
+  worldDoesntWait,
+  talkLikeAPerson,
+  rawCut,
+  gravityStillWorks,
+  holdItThere,
+  grudgeLedger,
+  somebodyHeardThat,
+  countYourBullets,
 ]
 
 export function findModule(slug: string): ModuleDefinition | undefined {
