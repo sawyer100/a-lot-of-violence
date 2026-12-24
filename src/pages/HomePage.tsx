@@ -2,7 +2,12 @@ import { useLayoutEffect, useRef } from 'react'
 import { Catalogue } from '../components/home/Catalogue'
 import { CalculatorTeaser } from '../components/home/CalculatorTeaser'
 import { RipperTeaser } from '../components/home/RipperTeaser'
+import { Stacks } from '../components/home/Stacks'
 import { ScraperTeaser } from '../components/home/ScraperTeaser'
+import { Button } from '../components/ui/Button'
+import { modules } from '../data/modules'
+import { toHref } from '../router/hashRouter'
+import { paths } from '../router/paths'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import { cx } from '../utils/cx'
 import styles from './HomePage.module.css'
@@ -14,7 +19,7 @@ const PROMISES = [
   },
   {
     term: 'Quiet in calm scenes',
-    detail: 'Ordinary conversation activates neither module. No note, no extra tokens.',
+    detail: 'Almost every script waits for its kind of scene. Until then it adds nothing and costs nothing.',
   },
   {
     term: 'No invented motives',
@@ -22,7 +27,7 @@ const PROMISES = [
   },
   {
     term: 'Independent',
-    detail: 'Install one module or both. Neither depends on the other.',
+    detail: 'Install one or stack a few. None of them need each other.',
   },
 ]
 
@@ -57,10 +62,18 @@ export function HomePage() {
           <h1 ref={titleRef} id="home-title" className={styles.title}>
             <span className={styles.line}>Violence X</span> <span className={styles.line}>Brutality!</span>
           </h1>
+          <div className={styles.pitch}>
+            <p>{modules.length} scripts that make your JanitorAI bots write better and hit harder.</p>
+            <Button href={toHref(paths.catalogue)} size="lg" className={styles.pitchButton}>
+              Browse all
+            </Button>
+          </div>
         </div>
       </section>
 
       <Catalogue />
+
+      <Stacks />
 
       <ScraperTeaser />
 

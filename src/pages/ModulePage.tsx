@@ -1,4 +1,5 @@
 import { useState, type CSSProperties } from 'react'
+import { ModuleDetails } from '../components/module/ModuleDetails'
 import { ScriptRail } from '../components/module/ScriptRail'
 import { CopyButton } from '../components/ui/CopyButton'
 import { FisheyeImage } from '../components/ui/FisheyeImage'
@@ -29,7 +30,7 @@ export function ModulePage({ module }: { module: ModuleDefinition }) {
     <div className={styles.page} style={backdrop}>
       <div className={cx('container', styles.inner)}>
         <div className={styles.top}>
-          <Link to={paths.home} className={styles.back} aria-label="Back to the catalogue">
+          <Link to={paths.catalogue} className={styles.back} aria-label="Back to the catalogue">
             <ArrowLeftIcon aria-hidden="true" weight="bold" />
           </Link>
           <h1 className={styles.title}>{module.name}</h1>
@@ -63,6 +64,7 @@ export function ModulePage({ module }: { module: ModuleDefinition }) {
           </div>
         </div>
       </div>
+      <ModuleDetails module={module} />
     </div>
   )
 }

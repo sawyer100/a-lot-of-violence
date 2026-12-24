@@ -22,9 +22,16 @@ function band(value: number, cuts: [number, number, number]) {
   return 'VERY HIGH'
 }
 
+/** A stack link looks like #/calculator?scripts=raw-cut,bloodloss */
+function scriptsFromLink(): string[] {
+  const query = window.location.hash.split('?')[1] ?? ''
+  const slugs = new URLSearchParams(query).get('scripts')?.split(',') ?? []
+  return [...new Set(slugs)].filter((slug) => impactProfileBySlug.has(slug))
+}
+
 export function CalculatorPage() {
   useDocumentTitle('Script impact calculator')
-  const [selected, setSelected] = useState<string[]>([])
+  const [selected, setSelected] = useState<string[]>(scriptsFromLink)
   const [connection, setConnection] = useState<Connection>('jllm')
   const [model, setModel] = useState<ModelFamily>('jllm')
   const [contextWindow, setContextWindow] = useState(16384)
