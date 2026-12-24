@@ -6,6 +6,9 @@ export const paths = {
   ripper: '/ripper',
   calculator: '/calculator',
   catalogue: '/catalogue',
+  prompts: '/prompts',
+  /** Opens the calculator with these scripts already ticked. */
+  calculatorWith: (slugs: string[]) => `/calculator?scripts=${slugs.join(',')}`,
   module: (slug: string) => `/modules/${slug}`,
 } as const
 
