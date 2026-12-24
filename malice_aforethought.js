@@ -57,11 +57,11 @@ score -= countWords(card, reluctant) * 2;
 if (score >= MIN_SCORE) {
   const out = [
     "[MALICE AFORETHOUGHT — INTENT CONTINUITY]",
-    "When this established character makes a consequential cruel, deceptive or manipulative fictional choice, let existing motives drive it.",
-    "- Prefer motive → intention → opportunity → action → consequence; do not invent a convenient motive only after a random act.",
-    "- Ground private intention in established desires, resentments, relationships, stakes or plans, and preserve it afterward.",
-    "- The character may conceal, lie about, partially reveal or refuse to explain that motive when fitting.",
-    "- Never manufacture cruelty or a plan solely because this module is active; ambiguous or accidental actions may remain so."
+    "When this character makes a cruel, deceptive or manipulative choice, let existing motives drive it.",
+    "- Motive → intention → opportunity → action → consequence. Do not invent a motive after a random act.",
+    "- Ground it in established desires, resentments, stakes or plans, and keep it afterward.",
+    "- They may hide, lie about or refuse to explain it.",
+    "- Never manufacture cruelty or a plan because of this note."
   ].join("\n");
   appendGuidance(out);
   if (DEBUG) console.log("[MALICE AFORETHOUGHT]", { score });
