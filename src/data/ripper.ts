@@ -14,19 +14,19 @@ export interface RipperInput {
 const accepts: RipperInput[] = [
   {
     term: 'JSON exports',
-    detail: 'A lorebook export, a World Info file, a character card with a lorebook inside, or a saved script record.',
+    detail: 'Lorebooks, World Info, character cards, saved scripts.',
   },
   {
     term: 'JavaScript',
-    detail: 'A script file or an advanced lorebook written as code. It is read, never run. Values that only exist when the code runs are left out and listed.',
+    detail: 'Read, never run. Values made at runtime are skipped and listed.',
   },
   {
     term: 'Plain text',
-    detail: 'Notes with `Name:` and `Keys:` lines, `## headings`, or `---` between entries. With none of those, each paragraph becomes one entry.',
+    detail: 'Split by `Name:`, `Keys:`, `## headings` or `---`. Otherwise one entry per paragraph.',
   },
   {
     term: 'Assembled prompts',
-    detail: 'A chat request printed by the Scraper, or pasted prompt text. Sections wrapped in tags become entries named after the tag.',
+    detail: 'Scraper output or pasted prompts. Tags become entries.',
   },
 ]
 
@@ -47,10 +47,10 @@ A loose note with no name or keys.
 export const ripper = {
   name: 'The Ripper',
   /** One sentence for the home page and the top of the ripper page. */
-  blurb: 'Paste a lorebook export, a script file or plain notes and get one clean, consistent list of entries back.',
+  blurb: 'Messy lorebook in. Clean JSON out.',
   /** Shown next to the input. What it does not do matters as much as what it does. */
   privacy:
-    'It runs in this browser tab. Nothing you paste is uploaded, and it never logs in to, reads from or talks to JanitorAI. Use it on your own scripts and on data you are allowed to have.',
+    'Nothing leaves this tab. Only use data you are allowed to have.',
   folderUrl: `${site.repoUrl}/tree/main/src/ripper`,
   accepts,
   example,

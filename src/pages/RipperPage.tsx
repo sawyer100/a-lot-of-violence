@@ -87,7 +87,7 @@ function EntryCard({ entry }: { entry: RipEntry }) {
       {entry.content ? <p className={styles.entryContent}>{entry.content}</p> : <p className={styles.empty}>No content.</p>}
 
       {entry.name !== null && entry.comment !== null && <p className={styles.entryMeta}>comment: {entry.comment}</p>}
-      {meta.length > 0 && <p className={styles.entryMeta}>{meta.join(' · ')}</p>}
+      {meta.length > 0 && <p className={styles.entryMeta}>{meta.join(', ')}</p>}
     </li>
   )
 }
