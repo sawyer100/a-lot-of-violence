@@ -90,6 +90,9 @@
 }
 
 .cost {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
   font-variant-numeric: tabular-nums;
 }
 

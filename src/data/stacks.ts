@@ -8,17 +8,17 @@ export interface Stack {
 export const stacks: Stack[] = [
   {
     name: 'Just fix the bot',
-    blurb: 'It stops playing your character, stops giving speeches and stops writing poetry.',
+    blurb: 'No hijacking, speeches or poetry.',
     slugs: ['hands-off-me', 'talk-like-a-person', 'raw-cut'],
   },
   {
     name: 'Fights that hurt',
-    blurb: 'Different moves every time, and nobody walks away clean.',
+    blurb: 'New moves. Nobody walks away clean.',
     slugs: ['violence-and-shit', 'no-clean-fights', 'scene-aftermath', 'gravity-still-works'],
   },
   {
     name: 'Everyone is lying',
-    blurb: 'Secrets stay secret, motives stay hidden and nobody forgets.',
+    blurb: 'Secrets stay secret. Nobody forgets.',
     slugs: ['you-werent-there', 'the-quiet-part', 'malice-aforethought', 'grudge-ledger'],
   },
   {
