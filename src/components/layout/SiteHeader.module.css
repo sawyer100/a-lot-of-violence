@@ -152,7 +152,7 @@
     gap: 4px;
   }
 
-  /* The logo is enough on a phone, and the calculator has its own block on the home page. */
+  /* The logo is enough on a phone. */
   .brandName {
     position: absolute;
     width: 1px;
@@ -160,13 +160,14 @@
     overflow: hidden;
     clip-path: inset(50%);
   }
-
-  .navLink[href='#/calculator'] {
-    display: none;
-  }
 }
 
 @media (max-width: 559px) {
+  /* No room for four links. About is in the footer. */
+  .navLink[href='#/about'] {
+    display: none;
+  }
+
   .brandFor,
   .repoArrow {
     display: none;
