@@ -14,7 +14,7 @@ export function PromptsPage() {
       <header className={styles.hero}>
         <h1 className={styles.title}>Prompts</h1>
         <p className={styles.lead}>
-          Not scripts. You paste these in yourself, mostly for proxy users. They are rewritten from Akkun's prompts.
+          Paste these in yourself. Mostly for proxy users.
         </p>
         <a className="text-link" href={promptSource} target="_blank" rel="noreferrer">
           Akkun's originals <ArrowUpRightIcon aria-hidden="true" weight="bold" className={styles.out} />
