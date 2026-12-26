@@ -83,6 +83,18 @@ The script starts with `"use worker";`, guards writable context fields, reads `c
 
 the first 7 and the prompts page come from [akkuns prompts](https://asd-58.gitbook.io/akkun-prompts), rewritten.
 
+## tools
+
+all on the website, nothing gets uploaded
+
+| tool | what it does |
+|---|---|
+| autopsy | paste a bad reply, see whats wrong and which script fixes it |
+| crash test | replays a whole chat thru the scripts and shows which ones fire |
+| welder | turns a bunch of scripts into one paste |
+
+code is in `src/lab/`
+
 ## The Ripper
 
 A reader that turns script and lorebook data you already have into one clean list of entries: JSON exports, JavaScript lorebooks (read, never run), plain text notes and assembled prompts. It works only on text you give it. It does not log in, fetch anything, or read credentials.
