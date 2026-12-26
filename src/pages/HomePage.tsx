@@ -1,9 +1,7 @@
 import { useLayoutEffect, useRef } from 'react'
 import { Catalogue } from '../components/home/Catalogue'
-import { CalculatorTeaser } from '../components/home/CalculatorTeaser'
-import { RipperTeaser } from '../components/home/RipperTeaser'
 import { Stacks } from '../components/home/Stacks'
-import { ScraperTeaser } from '../components/home/ScraperTeaser'
+import { ToolList } from '../components/tools/ToolList'
 import { Button } from '../components/ui/Button'
 import { modules } from '../data/modules'
 import { toHref } from '../router/hashRouter'
@@ -15,19 +13,19 @@ import styles from './HomePage.module.css'
 const PROMISES = [
   {
     term: 'Supplements, never replaces',
-    detail: "Each script only adds text to the character's scenario. Nothing on the card is overwritten.",
+    detail: 'Adds to the scenario. Overwrites nothing.',
   },
   {
     term: 'Quiet in calm scenes',
-    detail: 'Almost every script waits for its kind of scene. Until then it adds nothing and costs nothing.',
+    detail: 'Most scripts wait for their kind of scene.',
   },
   {
     term: 'No invented motives',
-    detail: 'A module never makes a character cruel or aggressive. It only informs a scene that is already there.',
+    detail: 'It never makes a character cruel.',
   },
   {
     term: 'Independent',
-    detail: 'Install one or stack a few. None of them need each other.',
+    detail: 'Use one or stack a few.',
   },
 ]
 
@@ -75,11 +73,12 @@ export function HomePage() {
 
       <Stacks />
 
-      <ScraperTeaser />
-
-      <RipperTeaser />
-
-      <CalculatorTeaser />
+      <section className={cx('container', styles.tools)} aria-labelledby="home-tools">
+        <h2 id="home-tools" className={styles.toolsTitle}>
+          Tools
+        </h2>
+        <ToolList />
+      </section>
 
       <section className={cx('container', styles.promise)} aria-labelledby="home-card">
         <div>
@@ -87,8 +86,7 @@ export function HomePage() {
             The character card stays in charge.
           </h2>
           <p className={styles.sub}>
-            These scripts give a character knowledge and options. What the character wants, and how far they go,
-            is still decided by the card you wrote.
+            Scripts give it options. Your card decides.
           </p>
         </div>
         <dl className={styles.promiseList}>
