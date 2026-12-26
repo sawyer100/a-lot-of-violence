@@ -7,6 +7,13 @@ export const paths = {
   calculator: '/calculator',
   catalogue: '/catalogue',
   prompts: '/prompts',
+  tools: '/tools',
+  autopsy: '/autopsy',
+  crash: '/crash-test',
+  welder: '/welder',
+  /** Opens a tool with these scripts already ticked. */
+  crashWith: (slugs: string[]) => `/crash-test?scripts=${slugs.join(',')}`,
+  welderWith: (slugs: string[]) => `/welder?scripts=${slugs.join(',')}`,
   /** Opens the calculator with these scripts already ticked. */
   calculatorWith: (slugs: string[]) => `/calculator?scripts=${slugs.join(',')}`,
   module: (slug: string) => `/modules/${slug}`,
