@@ -87,3 +87,9 @@ test("scripts that share a budget line are not counted twice", () => {
   const add = (word) => ({ slug: word, name: word, code: `context.character.scenario = context.character.scenario.replace(/\\n?\\[DIALOGUE MODULE BUDGET: \\d+\\/360\\]/, "") + "\\n${word}\\n[DIALOGUE MODULE BUDGET: 9/360]"` });
   assert.deepEqual(crashTest(CHAT, [add("one"), add("two")]).turns[0].hits.map((h) => h.note), ["one", "two"]);
 });
+
+test("code that does not even parse is reported, not thrown", () => {
+  const report = crashTest(CHAT, [{ slug: "bad", name: "bad", code: "const = 1" }, load("hands_off_me.js")]);
+  assert.equal(report.broken[0].slug, "bad");
+  assert.equal(report.turns[0].hits.length, 1);
+});
