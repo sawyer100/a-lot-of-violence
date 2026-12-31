@@ -68,7 +68,7 @@
 .on:hover {
   border-color: var(--accent);
   background: var(--accent);
-  color: #ffffff;
+  color: var(--on-accent);
 }
 
 @media (pointer: coarse) {
