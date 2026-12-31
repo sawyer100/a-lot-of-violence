@@ -12,6 +12,11 @@ export const stacks: Stack[] = [
     slugs: ['hands-off-me', 'talk-like-a-person', 'raw-cut'],
   },
   {
+    name: 'A real sadist',
+    blurb: 'Not the smirking one.',
+    slugs: ['same-guy-every-time', 'say-something-horrible', 'malice-aforethought', 'stop-fucking-smirking'],
+  },
+  {
     name: 'Fights that hurt',
     blurb: 'New moves. Nobody walks away clean.',
     slugs: ['violence-and-shit', 'no-clean-fights', 'scene-aftermath', 'gravity-still-works'],

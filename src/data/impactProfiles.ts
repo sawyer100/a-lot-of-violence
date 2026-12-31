@@ -17,6 +17,7 @@ export interface ImpactProfile {
  * injection, not an every-turn charge. Inactive conditional scripts inject 0.
  */
 export const impactProfiles: ImpactProfile[] = [
+  { slug: 'same-guy-every-time', maxTokens: 260, typicalTokens: 190, activation: 'frequent', strength: 4, domains: ['style', 'intent'], note: 'Every reply, but only for dominant or cruel cards.' },
   { slug: 'medieval-torture-devices', maxTokens: 220, typicalTokens: 145, activation: 'situational', strength: 3, domains: ['equipment'], note: 'Large catalogue, but only a ranked shortlist is injected when relevant.' },
   { slug: 'violence-and-shit', maxTokens: 150, typicalTokens: 105, activation: 'situational', strength: 3, domains: ['violence', 'style'], note: 'Adds varied action guidance only around an already-relevant confrontation.' },
   { slug: 'very-very-hostile-brutality', maxTokens: 150, typicalTokens: 110, activation: 'situational', strength: 4, domains: ['violence', 'style'], note: 'Stronger behavioral guidance when an already-hostile scene qualifies.' },
