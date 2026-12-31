@@ -1,5 +1,5 @@
 import raw from '../../../grudge_ledger.js?raw'
-import { createScriptSource, readSetting } from '../../utils/scriptSource'
+import { createScriptSource, readSetting, readDepth } from '../../utils/scriptSource'
 import { buildInstallSteps } from '../installFlow'
 import type { ModuleDefinition } from '../types'
 
@@ -20,6 +20,7 @@ export const grudgeLedger: ModuleDefinition = {
     { key: 'DEBUG', value: readSetting(script, 'DEBUG'), meaning: 'Logs what matched while you test.' },
   ],
   steps: buildInstallSteps({
+    depth: readDepth(script),
     scriptName: name,
     marker: '[GRUDGE LEDGER]',
     testMessage: 'You sold me out last week and you still owe me.',

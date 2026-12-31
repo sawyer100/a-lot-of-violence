@@ -1,5 +1,5 @@
 import raw from '../../../you_werent_there.js?raw'
-import { createScriptSource, readSetting } from '../../utils/scriptSource'
+import { createScriptSource, readSetting, readDepth } from '../../utils/scriptSource'
 import { buildInstallSteps } from '../installFlow'
 import type { ModuleDefinition } from '../types'
 
@@ -20,6 +20,7 @@ export const youWerentThere: ModuleDefinition = {
     { key: 'DEBUG', value: readSetting(script, 'DEBUG'), meaning: 'Logs what matched while you test.' },
   ],
   steps: buildInstallSteps({
+    depth: readDepth(script),
     scriptName: name,
     marker: '[WHO KNOWS WHAT]',
     testMessage: 'I lie to him about the money. Nobody knows I hid it while he was out.',

@@ -39,10 +39,16 @@ export function Stacks() {
                   </li>
                 ))}
               </ul>
-              <Button href={toHref(paths.calculatorWith(stack.slugs))} variant="secondary" className={styles.cost}>
-                Max {tokens} tokens
-                <span className="visually-hidden">, open {stack.name} in the calculator</span>
-              </Button>
+              <div className={styles.cost}>
+                <Button href={toHref(paths.welderWith(stack.slugs))}>
+                  Weld it
+                  <span className="visually-hidden">, {stack.name}</span>
+                </Button>
+                <Button href={toHref(paths.calculatorWith(stack.slugs))} variant="secondary">
+                  Max {tokens} tokens
+                  <span className="visually-hidden">, open {stack.name} in the calculator</span>
+                </Button>
+              </div>
             </li>
           )
         })}

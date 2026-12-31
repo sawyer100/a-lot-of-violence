@@ -1,5 +1,5 @@
 import raw from '../../../somebody_heard_that.js?raw'
-import { createScriptSource, readSetting } from '../../utils/scriptSource'
+import { createScriptSource, readSetting, readDepth } from '../../utils/scriptSource'
 import { buildInstallSteps } from '../installFlow'
 import type { ModuleDefinition } from '../types'
 
@@ -20,6 +20,7 @@ export const somebodyHeardThat: ModuleDefinition = {
     { key: 'DEBUG', value: readSetting(script, 'DEBUG'), meaning: 'Logs what matched while you test.' },
   ],
   steps: buildInstallSteps({
+    depth: readDepth(script),
     scriptName: name,
     marker: '[WITNESSES]',
     testMessage: 'I fire a shot into the ceiling of the crowded bar.',

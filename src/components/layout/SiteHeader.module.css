@@ -4,13 +4,13 @@
   top: 0;
   z-index: var(--z-header);
   background: var(--red);
-  color: var(--ink);
+  color: #ffffff;
   text-transform: uppercase;
   user-select: none;
 }
 
 .header :focus-visible {
-  outline-color: var(--ink);
+  outline-color: #ffffff;
 }
 
 /* One text size for the name, About and GitHub, and one height that the logo and the GitHub box share. */
@@ -92,7 +92,7 @@
   position: absolute;
   inset: auto 14px 14px;
   height: 3px;
-  background: var(--ink);
+  background: #ffffff;
   transform: scaleX(0);
   transform-origin: left;
   transition: transform var(--dur) var(--ease-out);
@@ -113,7 +113,7 @@
   gap: 8px;
   height: var(--bar-box);
   padding: 0 12px;
-  border: 2px solid var(--ink);
+  border: 2px solid #ffffff;
   font-size: var(--bar-text);
   font-weight: 800;
   letter-spacing: 0.04em;
@@ -124,7 +124,7 @@
 }
 
 .repo:hover {
-  background: var(--ink);
+  background: #ffffff;
   color: var(--red);
 }
 
@@ -152,7 +152,7 @@
     gap: 4px;
   }
 
-  /* The logo is enough on a phone, and the calculator has its own block on the home page. */
+  /* The logo is enough on a phone. */
   .brandName {
     position: absolute;
     width: 1px;
@@ -160,13 +160,14 @@
     overflow: hidden;
     clip-path: inset(50%);
   }
-
-  .navLink[href='#/calculator'] {
-    display: none;
-  }
 }
 
 @media (max-width: 559px) {
+  /* No room for four links. About is in the footer. */
+  .navLink[href='#/about'] {
+    display: none;
+  }
+
   .brandFor,
   .repoArrow {
     display: none;

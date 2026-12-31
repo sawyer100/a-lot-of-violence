@@ -1,6 +1,6 @@
 // The real script, loaded as text from the repository root. Never copy it into this folder.
 import raw from '../../../historical_equipment.js?raw'
-import { createScriptSource, readSetting } from '../../utils/scriptSource'
+import { createScriptSource, readSetting, readDepth } from '../../utils/scriptSource'
 import { buildInstallSteps } from '../installFlow'
 import type { ModuleDefinition } from '../types'
 
@@ -38,6 +38,7 @@ export const historicalEquipment: ModuleDefinition = {
     },
   ],
   steps: buildInstallSteps({
+    depth: readDepth(script),
     scriptName: name,
     // The header the script writes. It comes from the script itself, not from the site name.
     marker: '[HISTORICAL EQUIPMENT]',

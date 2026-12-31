@@ -11,6 +11,40 @@ context.character = context.character || {};
 context.chat = context.chat || {};
 context.character.scenario = context.character.scenario || "";
 
+// The chat, newest message first. JanitorAI does not say which end is newest,
+// so this checks the dates, then last_message, then assumes oldest first.
+function newestFirst() {
+  const chat = context.chat || {};
+  const read = (m) => String((m && typeof m === "object" ? m.message ?? m.content ?? m.text : m) ?? "");
+  const time = (m) => (typeof m?.date === "number" ? m.date : Date.parse(m?.date));
+  const list = (Array.isArray(chat.last_messages) ? chat.last_messages : []).filter((m) => read(m).trim());
+  const latest = read(chat.last_message);
+  const first = list[0];
+  const last = list[list.length - 1];
+  let oldestFirst = true;
+  if (Number.isFinite(time(first)) && Number.isFinite(time(last)) && time(first) !== time(last)) {
+    oldestFirst = time(first) < time(last);
+  } else if (latest && read(first) === latest && read(last) !== latest) {
+    oldestFirst = false;
+  }
+  if (oldestFirst) list.reverse();
+  if (latest.trim() && read(list[0]) !== latest) list.unshift({ message: latest });
+  return list;
+}
+
+// Whole words and their endings, so "hit" does not match "white".
+const WORD_RX = {};
+function hasWord(text, term) {
+  if (!WORD_RX[term]) {
+    const safe = term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const open = /(?:intimidat|domin|interrogat)$/.test(term);
+    const body = /[a-z]e$/.test(term) ? safe.slice(0, -1) + "(?:e|es|ed|ing|er|ers|en)" : safe + "(?:[a-z]?(?:s|es|ed|ing|er|ers)|en|ens|ened|ening|ly|t|ts|ment|ments)?";
+    WORD_RX[term] = new RegExp("(?<![a-z])" + (open ? safe : body + "(?![a-z])"), "g");
+  }
+  WORD_RX[term].lastIndex = 0;
+  return WORD_RX[term].test(text);
+}
+
 const CONFIG = { DEBUG:false, HISTORY_DEPTH:5, MAX_ACTIONS:4, MAX_TOKENS:150, RECENT_PENALTY:6 };
 
 const REPETITION = [
@@ -48,26 +82,27 @@ const ACTIONS = [
 
 const TRIGGERS=["fight","fighting","violent","violence","attack","threat","intimidat","angry","rage","grab","restrain","subdue","captive","prisoner","brawl","struggle","hit","punch","choke","domin"];
 function msg(m){if(!m)return "";if(typeof m==="string")return m.toLowerCase();if(typeof m.message==="string")return m.message.toLowerCase();if(typeof m.content==="string")return m.content.toLowerCase();return "";}
-function any(t,a){return a.some(x=>t.includes(x));}
+function any(t,a){return a.some(x=>hasWord(t,x));}
 function tok(t){return Math.ceil(t.length/4);}
 function budget(fallback){
   const m=String(context.character.scenario||"").match(/\[CONTEXT BUDGET:[^\]]*per_script=(\d+)/i);
   return m?Math.min(fallback,Math.max(80,parseInt(m[1],10))):fallback;
 }
-const ms=Array.isArray(context.chat.last_messages)?context.chat.last_messages:[];
-const latest=msg(context.chat.last_message);
+const ms=newestFirst();
+const DRINK=/\b(?:drink|drinks|drinking|fruit|party|glass of|cup of) punch\b/g;
+const latest=msg(context.chat.last_message).replace(DRINK,"");
 const recentParts=ms.slice(0, CONFIG.HISTORY_DEPTH).map(msg).filter(Boolean);
-if(latest&&recentParts.length&&recentParts[0]===latest)recentParts.shift();
-const recent=recentParts.join(" ");
+if(latest&&recentParts.length)recentParts.shift(); // the newest one is already in latest
+const recent=recentParts.join(" ").replace(DRINK,"");
 const combined=(recent+" "+latest).toLowerCase();
 let intensity=0;
 for(const tier of INTENSITY){if(any(combined,tier.terms)){intensity=tier.level;break;}}
-const repeated=REPETITION.filter(r=>r.terms.some(t=>combined.includes(t)));
+const repeated=REPETITION.filter(r=>r.terms.some(t=>hasWord(combined,t)));
 if(any(latest,TRIGGERS)||any(recent,TRIGGERS)){
   const ranked=ACTIONS.map((a,i)=>{
     if((a.min||1)>intensity)return {a,score:-999};
     let score=0;
-    for(const c of a.cues){if(latest.includes(c))score+=4; else if(recent.includes(c))score+=1;}
+    for(const c of a.cues){if(hasWord(latest,c))score+=4; else if(hasWord(recent,c))score+=1;}
     if(recent.includes(a.id.replace(/_/g," ")))score-=CONFIG.RECENT_PENALTY;
     for(const r of repeated){if(r.tags.some(t=>a.tags.includes(t)))score-=CONFIG.RECENT_PENALTY;}
     score+=(10-(i%10))/100;

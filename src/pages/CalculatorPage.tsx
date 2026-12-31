@@ -79,7 +79,7 @@ export function CalculatorPage() {
     <div className={cx('container', styles.page)}>
       <header className={styles.hero}>
         <p className={styles.lead}>
-          See how your scripts may affect token usage, available context, and AI responses before you stack them together.
+          See what a stack costs before you use it.
         </p>
       </header>
 
@@ -125,7 +125,7 @@ export function CalculatorPage() {
                 <option value="other">Other / custom</option>
               </select>
             </label>
-            <p className={styles.hint}>Provider names do not assume a context limit. Enter the limit shown by your current model/provider.</p>
+            <p className={styles.hint}>Enter the context limit your provider shows.</p>
           </div>
 
           <div className={styles.block}>
@@ -139,7 +139,7 @@ export function CalculatorPage() {
               <span>Temperature <strong>{temperature.toFixed(2)}</strong></span>
               <input type="range" min="0" max="2" step=".05" value={temperature} onChange={(e) => setTemperature(Number(e.target.value))} />
             </label>
-            <p className={styles.hint}>Temperature is shown as a variability signal only. It does not change the token calculation.</p>
+            <p className={styles.hint}>Temperature does not change the token count.</p>
           </div>
         </section>
 
@@ -169,9 +169,9 @@ export function CalculatorPage() {
       <section className={styles.method}>
         <h2>What we rlly know.</h2>
         <div>
-          <p><strong>High confidence:</strong> script injection ceilings, shared budgets, selected stack size and percentage of the context window.</p>
-          <p><strong>Estimated:</strong> how often conditional scripts activate, instruction pressure and conceptual overlap.</p>
-          <p><strong>Not faked:</strong> there is no made-up “quality drops 17%” score. Temperature and model family affect behavior, but not in a universal percentage we can honestly promise.</p>
+          <p><strong>High confidence:</strong> token limits, shared budgets and context share.</p>
+          <p><strong>Estimated:</strong> how often scripts fire, pressure and overlap.</p>
+          <p><strong>Not faked:</strong> no made-up quality score.</p>
         </div>
       </section>
     </div>

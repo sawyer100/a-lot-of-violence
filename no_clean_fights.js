@@ -11,13 +11,34 @@ context.character = context.character || {};
 context.chat = context.chat || {};
 context.character.scenario = context.character.scenario || "";
 
+// The chat, newest message first. JanitorAI does not say which end is newest,
+// so this checks the dates, then last_message, then assumes oldest first.
+function newestFirst() {
+  const chat = context.chat || {};
+  const read = (m) => String((m && typeof m === "object" ? m.message ?? m.content ?? m.text : m) ?? "");
+  const time = (m) => (typeof m?.date === "number" ? m.date : Date.parse(m?.date));
+  const list = (Array.isArray(chat.last_messages) ? chat.last_messages : []).filter((m) => read(m).trim());
+  const latest = read(chat.last_message);
+  const first = list[0];
+  const last = list[list.length - 1];
+  let oldestFirst = true;
+  if (Number.isFinite(time(first)) && Number.isFinite(time(last)) && time(first) !== time(last)) {
+    oldestFirst = time(first) < time(last);
+  } else if (latest && read(first) === latest && read(last) !== latest) {
+    oldestFirst = false;
+  }
+  if (oldestFirst) list.reverse();
+  if (latest.trim() && read(list[0]) !== latest) list.unshift({ message: latest });
+  return list;
+}
+
 const HISTORY_DEPTH = 6;
 const MAX_TOKENS = 180;
 const MIN_ACTIVATION_SCORE = 3;
 const DEBUG = false;
 
 const SIGNALS = {
-  conflict: /\b(?:fight|fighting|brawl|attack|attacked|struggle|struggling|grapple|shove|shoved|punch|punched|kick|kicked|weapon|blade|battle|combat|violence|violent)\b/i,
+  conflict: /\b(?:fight|fighting|brawl|attack|attacked|struggle|struggling|grapple|shove|shoved|punch(?=\s+(?:him|her|me|you|them|it|his|my|your|their|the|at|through)\b)|punched|punches|kick|kicked|weapon|blade|battle|combat|violence|violent)\b/i,
   fatigue: /\b(?:tired|exhausted|winded|panting|breathless|shaking|weary|fatigue|staggering)\b/i,
   mess: /\b(?:mud|dust|dirt|grime|rain|smoke|ash|blood|debris|glass|splinter|wreckage|spilled)\b/i,
   clothing: /\b(?:torn|ripped|stained|soaked|dirty|scuffed|clothes|shirt|coat|uniform|armor|armour)\b/i,
@@ -31,7 +52,7 @@ function textOf(m) {
   return String(m.message ?? m.content ?? m.text ?? "");
 }
 
-const messages = Array.isArray(context?.chat?.last_messages) ? context.chat.last_messages.slice(0, HISTORY_DEPTH) : [];
+const messages = newestFirst().slice(0, HISTORY_DEPTH);
 const texts = messages.map(textOf).filter(Boolean);
 const latest = textOf(context.chat.last_message) || texts[0] || "";
 const all = texts.join("\n");

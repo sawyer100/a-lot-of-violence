@@ -1,5 +1,5 @@
 import raw from '../../../godcomplex.js?raw'
-import { createScriptSource, readSetting } from '../../utils/scriptSource'
+import { createScriptSource, readSetting, readDepth } from '../../utils/scriptSource'
 import { buildInstallSteps } from '../installFlow'
 import type { ModuleDefinition } from '../types'
 
@@ -21,8 +21,10 @@ export const godcomplex: ModuleDefinition = {
     { key: 'DEBUG', value: readSetting(script, 'DEBUG'), meaning: 'Logs activation details to the JanitorAI debug console when enabled.' },
   ],
   steps: buildInstallSteps({
+    depth: readDepth(script),
     scriptName: name,
     marker: '[GODCOMPLEX]',
+    testCard: 'Arrogant tyrant with a god complex.',
     testMessage:
       'I challenge your authority. I refuse to obey your orders.',
   }),

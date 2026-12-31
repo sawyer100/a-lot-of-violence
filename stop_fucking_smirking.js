@@ -11,6 +11,27 @@ context.character = context.character || {};
 context.chat = context.chat || {};
 context.character.scenario = context.character.scenario || "";
 
+// The chat, newest message first. JanitorAI does not say which end is newest,
+// so this checks the dates, then last_message, then assumes oldest first.
+function newestFirst() {
+  const chat = context.chat || {};
+  const read = (m) => String((m && typeof m === "object" ? m.message ?? m.content ?? m.text : m) ?? "");
+  const time = (m) => (typeof m?.date === "number" ? m.date : Date.parse(m?.date));
+  const list = (Array.isArray(chat.last_messages) ? chat.last_messages : []).filter((m) => read(m).trim());
+  const latest = read(chat.last_message);
+  const first = list[0];
+  const last = list[list.length - 1];
+  let oldestFirst = true;
+  if (Number.isFinite(time(first)) && Number.isFinite(time(last)) && time(first) !== time(last)) {
+    oldestFirst = time(first) < time(last);
+  } else if (latest && read(first) === latest && read(last) !== latest) {
+    oldestFirst = false;
+  }
+  if (oldestFirst) list.reverse();
+  if (latest.trim() && read(list[0]) !== latest) list.unshift({ message: latest });
+  return list;
+}
+
 const HISTORY_DEPTH = 7;
 const MAX_TOKENS = 150;
 const REPEAT_THRESHOLD = 2;
@@ -36,10 +57,7 @@ function textOf(message) {
 }
 
 function recentText() {
-  const messages = context?.chat?.last_messages;
-  if (!Array.isArray(messages)) return "";
-  // JanitorAI exposes last_messages newest-first; take the recent head.
-  return messages.slice(0, HISTORY_DEPTH).map(textOf).filter(Boolean).join("\n");
+  return newestFirst().slice(0, HISTORY_DEPTH).map(textOf).filter(Boolean).join("\n");
 }
 
 function countMatches(text, re) {

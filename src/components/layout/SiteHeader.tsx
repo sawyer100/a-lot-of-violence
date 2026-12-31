@@ -13,7 +13,7 @@ interface SiteHeaderProps {
 const LINKS = [
   { to: paths.catalogue, label: 'Scripts' },
   { to: paths.prompts, label: 'Prompts' },
-  { to: paths.calculator, label: 'Calculator' },
+  { to: paths.tools, label: 'Tools' },
   { to: paths.about, label: 'About' },
 ]
 

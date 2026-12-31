@@ -1,5 +1,5 @@
 import raw from '../../../hold_it_there.js?raw'
-import { createScriptSource, readSetting } from '../../utils/scriptSource'
+import { createScriptSource, readSetting, readDepth } from '../../utils/scriptSource'
 import { buildInstallSteps } from '../installFlow'
 import type { ModuleDefinition } from '../types'
 
@@ -20,6 +20,7 @@ export const holdItThere: ModuleDefinition = {
     { key: 'DEBUG', value: readSetting(script, 'DEBUG'), meaning: 'Logs what matched while you test.' },
   ],
   steps: buildInstallSteps({
+    depth: readDepth(script),
     scriptName: name,
     marker: '[HOLD THE TENSION]',
     testMessage: 'Don\'t move, he says, hand on his gun. I almost say something, then look away.',

@@ -1,0 +1,79 @@
+.picker {
+  display: grid;
+  gap: 16px;
+}
+
+.head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.title {
+  font-size: clamp(1.375rem, 1.2vw + 1rem, 1.875rem);
+  font-weight: 740;
+  font-stretch: 86%;
+}
+
+.count {
+  color: var(--accent-bright);
+  font-variant-numeric: tabular-nums;
+}
+
+.quick {
+  display: flex;
+  gap: 4px;
+}
+
+.quick button {
+  min-height: 36px;
+  padding: 0 10px;
+  font-weight: 650;
+  color: var(--accent-bright);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.quick button:hover {
+  color: var(--text);
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--line-strong);
+  font-size: 0.9375rem;
+  font-weight: 650;
+  color: var(--text-muted);
+  transition:
+    background-color var(--dur-fast) ease,
+    color var(--dur-fast) ease;
+}
+
+.chip:hover {
+  border-color: var(--accent-bright);
+  color: var(--text);
+}
+
+.on,
+.on:hover {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #ffffff;
+}
+
+@media (pointer: coarse) {
+  .chip,
+  .quick button {
+    min-height: 44px;
+  }
+}

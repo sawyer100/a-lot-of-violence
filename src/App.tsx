@@ -5,14 +5,18 @@ import { SiteHeader } from './components/layout/SiteHeader'
 import { findModule } from './data/modules'
 import { useTheme } from './hooks/useTheme'
 import { AboutPage } from './pages/AboutPage'
+import { AutopsyPage } from './pages/AutopsyPage'
 import { CalculatorPage } from './pages/CalculatorPage'
 import { CataloguePage } from './pages/CataloguePage'
+import { CrashTestPage } from './pages/CrashTestPage'
 import { HomePage } from './pages/HomePage'
 import { ModulePage } from './pages/ModulePage'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { PromptsPage } from './pages/PromptsPage'
 import { RipperPage } from './pages/RipperPage'
 import { ScraperPage } from './pages/ScraperPage'
+import { ToolsPage } from './pages/ToolsPage'
+import { WelderPage } from './pages/WelderPage'
 import { useHashPath } from './router/hashRouter'
 import { moduleSlugFromPath, paths } from './router/paths'
 import { DEFAULT_THEME } from './themes/themes'
@@ -52,6 +56,10 @@ export default function App() {
   else if (pathname === paths.calculator) page = <CalculatorPage />
   else if (pathname === paths.catalogue) page = <CataloguePage />
   else if (pathname === paths.prompts) page = <PromptsPage />
+  else if (pathname === paths.tools) page = <ToolsPage />
+  else if (pathname === paths.autopsy) page = <AutopsyPage />
+  else if (pathname === paths.crash) page = <CrashTestPage />
+  else if (pathname === paths.welder) page = <WelderPage />
   else if (activeModule) page = <ModulePage module={activeModule} />
   else page = <NotFoundPage />
 

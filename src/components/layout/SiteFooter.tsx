@@ -1,7 +1,6 @@
 import { modules } from '../../data/modules'
-import { ripper } from '../../data/ripper'
-import { scraper } from '../../data/scraper'
 import { site } from '../../data/site'
+import { tools } from '../../data/tools'
 import { Link } from '../../router/Link'
 import { paths } from '../../router/paths'
 import { cx } from '../../utils/cx'
@@ -27,19 +26,16 @@ export function SiteFooter() {
                 Prompts
               </Link>
             </li>
-            <li>
-              <Link to={paths.scraper} className={styles.link}>
-                {scraper.name}
-              </Link>
-            </li>
-            <li>
-              <Link to={paths.ripper} className={styles.link}>
-                {ripper.name}
-              </Link>
-            </li>
+            {tools.map((tool) => (
+              <li key={tool.to}>
+                <Link to={tool.to} className={styles.link}>
+                  {tool.name}
+                </Link>
+              </li>
+            ))}
             <li>
               <Link to={paths.about} className={styles.link}>
-                About and documentation
+                About
               </Link>
             </li>
             <li>

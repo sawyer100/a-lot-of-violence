@@ -63,7 +63,7 @@ const steps: ScraperStep[] = [
 export const scraper = {
   name: 'The Scraper',
   /** One sentence for the home page and the top of the scraper page. */
-  blurb: 'A small local tool that prints the exact prompt sent to an AI provider, so you can see what a script added.',
+  blurb: 'Prints the exact prompt your bot gets. Runs on your computer.',
   folderUrl: `${site.repoUrl}/tree/main/${folder}`,
   steps,
 }

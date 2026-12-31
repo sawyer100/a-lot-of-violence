@@ -26,8 +26,13 @@ export function createScriptSource(filename: string, raw: string): ScriptSource 
  * Returns the fallback if the script no longer contains that setting.
  */
 export function readSetting(script: ScriptSource, key: string, fallback = 'see script'): string {
-  const match = new RegExp(`\\b${key}\\s*:\\s*(\\d+|true|false)\\b`).exec(script.code)
+  const match = new RegExp(`\\b${key}\\s*[:=]\\s*(\\d+|true|false)\\b`).exec(script.code)
   return match ? match[1] : fallback
+}
+
+/** How many messages the script reads, which is also what to set Message Depth to. */
+export function readDepth(script: ScriptSource): number {
+  return Number(readSetting(script, 'HISTORY_DEPTH', '3'))
 }
 
 export function formatSize(bytes: number): string {

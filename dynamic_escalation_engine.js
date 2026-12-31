@@ -14,6 +14,40 @@ context.character = context.character || {};
 context.character.scenario = context.character.scenario || "";
 context.chat = context.chat || {};
 
+// The chat, newest message first. JanitorAI does not say which end is newest,
+// so this checks the dates, then last_message, then assumes oldest first.
+function newestFirst() {
+  const chat = context.chat || {};
+  const read = (m) => String((m && typeof m === "object" ? m.message ?? m.content ?? m.text : m) ?? "");
+  const time = (m) => (typeof m?.date === "number" ? m.date : Date.parse(m?.date));
+  const list = (Array.isArray(chat.last_messages) ? chat.last_messages : []).filter((m) => read(m).trim());
+  const latest = read(chat.last_message);
+  const first = list[0];
+  const last = list[list.length - 1];
+  let oldestFirst = true;
+  if (Number.isFinite(time(first)) && Number.isFinite(time(last)) && time(first) !== time(last)) {
+    oldestFirst = time(first) < time(last);
+  } else if (latest && read(first) === latest && read(last) !== latest) {
+    oldestFirst = false;
+  }
+  if (oldestFirst) list.reverse();
+  if (latest.trim() && read(list[0]) !== latest) list.unshift({ message: latest });
+  return list;
+}
+
+// Whole words and their endings, so "hit" does not match "white".
+const WORD_RX = {};
+function hasWord(text, term) {
+  if (!WORD_RX[term]) {
+    const safe = term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const open = /(?:intimidat|domin|interrogat)$/.test(term);
+    const body = /[a-z]e$/.test(term) ? safe.slice(0, -1) + "(?:e|es|ed|ing|er|ers|en)" : safe + "(?:[a-z]?(?:s|es|ed|ing|er|ers)|en|ens|ened|ening|ly|t|ts|ment|ments)?";
+    WORD_RX[term] = new RegExp("(?<![a-z])" + (open ? safe : body + "(?![a-z])"), "g");
+  }
+  WORD_RX[term].lastIndex = 0;
+  return WORD_RX[term].test(text);
+}
+
 const CONFIG = {
   DEBUG: false,
 
@@ -63,7 +97,7 @@ function countSignals(text, terms) {
   let count = 0;
 
   for (const term of terms) {
-    if (text.includes(term)) {
+    if (hasWord(text, term)) {
       count++;
     }
   }
@@ -73,7 +107,7 @@ function countSignals(text, terms) {
 
 function containsSignal(text, terms) {
   if (!text) return false;
-  return terms.some(term => text.includes(term));
+  return terms.some(term => hasWord(text, term));
 }
 
 
@@ -109,31 +143,26 @@ const ACTIVE_MAX_TOKENS = getBudget(CONFIG.MAX_TOKENS);
    CHAT CONTEXT
    ============================================================ */
 
-const allMessages = Array.isArray(context.chat.last_messages)
-  ? context.chat.last_messages
-  : [];
+// Fruit punch is not a fight.
+const withoutDrinks = (text) => text.replace(/\b(?:drink|drinks|drinking|fruit|party|glass of|cup of) punch\b/gi, "");
+
+const allMessages = newestFirst();
 
 const recentMessages = allMessages
   .slice(0, CONFIG.HISTORY_DEPTH)
   .map(messageText)
   .filter(Boolean);
 
-const latest = messageText(context.chat.last_message);
+const latest = withoutDrinks(messageText(context.chat.last_message));
 
 /*
- * JanitorAI exposes last_messages newest-first and may also expose the
- * newest turn separately as last_message. Remove one duplicate newest
- * copy so the latest turn receives only the explicit LATEST_WEIGHT below.
+ * The newest turn is also in last_message. Remove one copy so the latest turn receives only the explicit LATEST_WEIGHT below.
  */
-if (
-  latest &&
-  recentMessages.length &&
-  recentMessages[0] === latest
-) {
+if (latest && recentMessages.length) {
   recentMessages.shift();
 }
 
-const recent = recentMessages.join(" ");
+const recent = withoutDrinks(recentMessages.join(" "));
 
 
 /* ============================================================
@@ -480,7 +509,8 @@ if (approximateTokens(output) > ACTIVE_MAX_TOKENS) {
  * Never append a partially truncated instruction.
  */
 
-if (approximateTokens(output) <= ACTIVE_MAX_TOKENS) {
+// Nothing going on means nothing to say.
+if (intensity > 0 && approximateTokens(output) <= ACTIVE_MAX_TOKENS) {
   context.character.scenario += output;
 }
 

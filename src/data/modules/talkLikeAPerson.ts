@@ -1,5 +1,5 @@
 import raw from '../../../talk_like_a_person.js?raw'
-import { createScriptSource, readSetting } from '../../utils/scriptSource'
+import { createScriptSource, readSetting, readDepth } from '../../utils/scriptSource'
 import { buildInstallSteps } from '../installFlow'
 import type { ModuleDefinition } from '../types'
 
@@ -21,6 +21,7 @@ export const talkLikeAPerson: ModuleDefinition = {
     { key: 'DEBUG', value: readSetting(script, 'DEBUG'), meaning: 'Logs what matched while you test.' },
   ],
   steps: buildInstallSteps({
+    depth: readDepth(script),
     scriptName: name,
     marker: '[REAL SPEECH]',
     testMessage: 'Start talking. Tell me what happened, he shouts at her.',

@@ -1,5 +1,5 @@
 import raw from '../../../scene_aftermath.js?raw'
-import { createScriptSource, readSetting } from '../../utils/scriptSource'
+import { createScriptSource, readSetting, readDepth } from '../../utils/scriptSource'
 import { buildInstallSteps } from '../installFlow'
 import type { ModuleDefinition } from '../types'
 
@@ -22,6 +22,7 @@ export const sceneAftermath: ModuleDefinition = {
     { key: 'DEBUG', value: readSetting(script, 'DEBUG'), meaning: 'Logs the score, what was found established and the recovery stage while testing.' },
   ],
   steps: buildInstallSteps({
+    depth: readDepth(script),
     scriptName: name,
     marker: '[SCENE AFTERMATH]',
     testMessage: 'The fight is over. I am limping, my sleeve is torn and bloody, and the cut on my arm is still bleeding.',

@@ -1,0 +1,214 @@
+.board {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+}
+
+.cell {
+  --panel: var(--surface-raised);
+  --panel-ink: var(--text);
+  --panel-soft: #b4bdca;
+
+  grid-column: span 2;
+  display: grid;
+  background: var(--panel);
+  color: var(--panel-ink);
+}
+
+.paper {
+  --panel: #ece7dc;
+  --panel-ink: #14110f;
+  --panel-soft: #4b443d;
+
+  grid-column: span 3;
+}
+
+.dark {
+  --panel: #000000;
+
+  grid-column: span 3;
+  box-shadow: inset 0 0 0 2px var(--line-strong);
+}
+
+.red {
+  --panel: var(--red);
+  --panel-ink: #ffffff;
+  --panel-soft: #ffffff;
+
+  grid-column: 1 / -1;
+}
+
+.link {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+  padding: clamp(22px, 2.6vw, 36px);
+  transition: transform var(--dur) var(--ease-out);
+}
+
+.red .link {
+  flex-flow: row wrap;
+  align-items: center;
+}
+
+.text {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+}
+
+.job {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: clamp(1.75rem, 2.7vw, 2.5rem);
+  font-weight: 800;
+  font-stretch: 84%;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+}
+
+.job svg {
+  font-size: 0.75em;
+  transition: transform var(--dur) var(--ease-out);
+}
+
+.link:hover .job {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+}
+
+.link:hover .job svg {
+  transform: translateX(6px);
+}
+
+.small .job {
+  font-size: clamp(1.375rem, 1.8vw, 1.625rem);
+}
+
+.blurb {
+  max-width: 36ch;
+  font-size: 1.0625rem;
+  line-height: 1.45;
+}
+
+.name {
+  font-weight: 650;
+  color: var(--panel-soft);
+}
+
+.picture,
+.picture > * {
+  display: block;
+}
+
+/* Autopsy */
+
+.reply {
+  font-size: clamp(1.125rem, 1.6vw, 1.375rem);
+  line-height: 1.7;
+}
+
+.reply mark {
+  padding: 2px 5px;
+  background: var(--red);
+  color: #ffffff;
+}
+
+/* Crash test */
+
+.picture > .cells {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+}
+
+.cells i {
+  height: 26px;
+  background: #1f2630;
+}
+
+.cells .on {
+  background: #d01018;
+}
+
+/* Welder */
+
+.picture > .weld {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+}
+
+.weld span {
+  padding: 10px 14px;
+  border: 2px solid #ffffff;
+}
+
+.weld .one {
+  background: #ffffff;
+  color: var(--red);
+}
+
+/* The three small ones */
+
+.meter strong {
+  font-size: 2.75rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.meter i {
+  display: block;
+  height: 10px;
+  margin-top: 12px;
+  background: linear-gradient(90deg, #d01018 38%, #333d4b 38%);
+}
+
+.lines i {
+  display: block;
+  height: 10px;
+  margin-top: 10px;
+  background: #8b96a6;
+}
+
+.lines i:nth-child(1) {
+  width: 72%;
+  transform: rotate(-3deg);
+}
+
+.lines i:nth-child(2) {
+  width: 48%;
+  margin-left: 18%;
+  transform: rotate(4deg);
+}
+
+.lines i:nth-child(n + 3) {
+  background: #ffffff;
+}
+
+.term {
+  padding: 14px;
+  background: #000000;
+  font: 0.875rem/1.6 var(--font-mono);
+  white-space: pre-wrap;
+}
+
+@media (max-width: 899px) {
+  .board {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cell {
+    grid-column: 1;
+  }
+
+  .link {
+    gap: 24px;
+  }
+}

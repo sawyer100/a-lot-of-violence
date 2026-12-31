@@ -1,7 +1,7 @@
 import { impactProfileBySlug } from '../../data/impactProfiles'
 import type { ModuleDefinition } from '../../data/types'
 import { cx } from '../../utils/cx'
-import { formatSize } from '../../utils/scriptSource'
+import { formatSize, readDepth } from '../../utils/scriptSource'
 import { InstallGuide } from '../install/InstallGuide'
 import styles from './ModuleDetails.module.css'
 
@@ -16,6 +16,10 @@ export function ModuleDetails({ module }: { module: ModuleDefinition }) {
       <section className={styles.about} aria-label="What it does">
         <p className={styles.tagline}>{module.tagline}</p>
         <dl className={styles.facts}>
+          <div>
+            <dt>Message Depth</dt>
+            <dd>Set it to {readDepth(module.script)}</dd>
+          </div>
           {profile && (
             <>
               <div>

@@ -5,11 +5,11 @@ import vm from "node:vm";
 
 const MARKER = /\[SCENE AFTERMATH\]/;
 
-/** Messages are newest-first, the way JanitorAI hands them to a script. */
+/** Messages are written newest first here because it reads better. */
 function run(messages, { scenario = "", lastMessage, files = ["scene_aftermath.js"] } = {}) {
   const context = {
     character: { scenario, personality: "stoic and quiet" },
-    chat: { last_messages: messages.map((content) => ({ content })), last_message: lastMessage },
+    chat: { last_messages: messages.map((content) => ({ content })), last_message: lastMessage ?? messages[0] },
   };
   for (const file of files) {
     vm.runInNewContext(fs.readFileSync(file, "utf8"), { context, console });

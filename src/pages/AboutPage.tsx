@@ -10,6 +10,7 @@ import { site } from '../data/site'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import { Link } from '../router/Link'
 import { paths } from '../router/paths'
+import { readDepth } from '../utils/scriptSource'
 import { cx } from '../utils/cx'
 import styles from './AboutPage.module.css'
 
@@ -62,6 +63,23 @@ export function AboutPage() {
           What these scripts are, how they decide what to add, and how to tune them once they are installed.
         </p>
       </header>
+
+      <Section id="about-depth" title="Message Depth">
+        <p>
+          JanitorAI lets you pick 1 to 10 and starts at 3. Set it to the number below. Nobody official says if it
+          affects Advanced scripts, so every script also limits itself.
+        </p>
+        <dl className={styles.depths}>
+          {modules.map((module) => (
+            <div key={module.slug}>
+              <dt>
+                <Link to={paths.module(module.slug)}>{module.name}</Link>
+              </dt>
+              <dd>{readDepth(module.script)}</dd>
+            </div>
+          ))}
+        </dl>
+      </Section>
 
       <Section id="about-what" title="What this is">
         <p>

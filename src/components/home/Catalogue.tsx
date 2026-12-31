@@ -2,6 +2,7 @@ import { useState, type PointerEvent } from 'react'
 import { catalogueImage } from '../../data/catalogueImages'
 import { impactProfileBySlug, type ImpactDomain } from '../../data/impactProfiles'
 import { modules } from '../../data/modules'
+import { readDepth } from '../../utils/scriptSource'
 import { Link } from '../../router/Link'
 import { paths } from '../../router/paths'
 import { Button } from '../ui/Button'
@@ -11,11 +12,11 @@ import styles from './Catalogue.module.css'
 /** Keep the home page compact; the full catalogue lives on the script pages. */
 const HOME_PICKS = [
   'hands-off-me',
+  'same-guy-every-time',
   'violence-and-shit',
   'youre-cooked',
   'you-werent-there',
   'stop-fucking-smirking',
-  'count-your-bullets',
 ]
 const PAGE_SIZE = 9
 
@@ -124,6 +125,7 @@ export function Catalogue({ showAll = false }: { showAll?: boolean }) {
                 </h2>
 
                 <p className={styles.blurb}>{module.blurb}</p>
+                <p className={styles.depth}>Message Depth {readDepth(module.script)}</p>
               </li>
             )
           })}

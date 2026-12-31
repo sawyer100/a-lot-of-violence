@@ -81,6 +81,7 @@
   font-weight: 700;
   font-stretch: 88%;
   line-height: 1.25;
+  color: #ffffff;
 }
 
 .pitchButton,
@@ -190,4 +191,17 @@
     grid-template-columns: minmax(0, 1fr);
     padding-block: 18px;
   }
+}
+
+.tools {
+  margin-top: var(--section-gap);
+}
+
+.toolsTitle {
+  margin-bottom: clamp(28px, 4vw, 48px);
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5.6vw, 5.25rem);
+  font-weight: 400;
+  line-height: 0.9;
+  text-transform: uppercase;
 }
