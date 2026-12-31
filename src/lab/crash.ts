@@ -46,10 +46,9 @@ export function crashTest(messages: ChatMessage[], scripts: LabScript[], card = 
   messages.forEach((message, index) => {
     if (message.isBot) return
 
-    // Newest first, same as the scripts expect.
+    // Oldest first. The scripts sort it out either way.
     const recent = messages
       .slice(0, index + 1)
-      .reverse()
       .map((item) => ({ message: item.text, is_bot: item.isBot }))
     const context = {
       character: { name: 'Bot', personality: card, scenario: '', example_dialogs: '' },

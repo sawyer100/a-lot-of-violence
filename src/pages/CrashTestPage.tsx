@@ -85,6 +85,9 @@ export function CrashTestPage() {
             <p className={styles.verdict}>{picked.length === 0 ? 'Pick a script.' : 'Start a line with me:'}</p>
           ) : (
             <>
+              <p className={styles.legend}>
+                <span className={styles.swatch} aria-hidden="true" /> It fired. The number is tokens added.
+              </p>
               <div className={styles.scroll} tabIndex={0} role="region" aria-label="Scripts by message">
                 <table className={styles.table}>
                   <thead>
