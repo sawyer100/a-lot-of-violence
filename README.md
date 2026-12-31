@@ -101,8 +101,12 @@ all on the website, nothing gets uploaded
 | autopsy | paste a bad reply, see whats wrong and which script fixes it |
 | crash test | replays a whole chat thru the scripts and shows which ones fire |
 | welder | turns a bunch of scripts into one paste |
+| butcher | cuts lore off a big card and makes a script that brings it back when its mentioned |
+| forge | make ur own script no code, test it on the page |
 
 code is in `src/lab/`
+
+the tools menu follows the [codrops k72 tutorial](https://tympanus.net/codrops/2021/06/30/how-to-code-the-k72-marquee-hover-animation/)
 
 ## The Ripper
 
