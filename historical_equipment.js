@@ -17,6 +17,14 @@ context.character.personality = context.character.personality || "";
 context.character.scenario = context.character.scenario || "";
 context.character.example_dialogs = context.character.example_dialogs || "";
 
+// The scenario without what other scripts already added to it, so the order
+// they run in does not change what this one thinks the card says.
+function ownScenario() {
+  const text = String(context.character.scenario || "");
+  const at = text.search(/\[(?:ACTION VARIETY|VIOLENCE|BLOODLOSS|SUPPLIES|DYNAMIC ESCALATION|GODCOMPLEX|PHYSICS|GRUDGE LEDGER|HANDS OFF|HISTORICAL EQUIPMENT|HOLD THE TENSION|MALICE AFORETHOUGHT|NO CLEAN FIGHTS|PHYSICAL MOMENTUM|RAW CUT|NOT THE SAME GUY|DIALOGUE|SCENE AFTERMATH|WITNESSES|ANTI-CLICHE|REAL SPEECH|THE QUIET PART|WORLD MOVES|WHO KNOWS WHAT|YOU'RE COOKED|FORGED)/);
+  return at < 0 ? text : text.slice(0, at);
+}
+
 // The chat, newest message first. JanitorAI does not say which end is newest,
 // so this checks the dates, then last_message, then assumes oldest first.
 function newestFirst() {
@@ -187,7 +195,7 @@ const signals = getSignals();
 const characterText = [
   context.character.personality || "",
   context.character.description || "",
-  context.character.scenario || "",
+  ownScenario(),
   context.character.first_message || ""
 ].join(" ").toLowerCase();
 

@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from 'react'
 import { Catalogue } from '../components/home/Catalogue'
 import { Stacks } from '../components/home/Stacks'
-import { ToolBoard } from '../components/tools/ToolBoard'
+import { FlowingMenu } from '../components/tools/FlowingMenu'
 import { Button } from '../components/ui/Button'
 import { modules } from '../data/modules'
 import { toHref } from '../router/hashRouter'
@@ -77,8 +77,8 @@ export function HomePage() {
         <h2 id="home-tools" className={styles.toolsTitle}>
           Tools
         </h2>
-        <ToolBoard />
       </section>
+      <FlowingMenu />
 
       <section className={cx('container', styles.promise)} aria-labelledby="home-card">
         <div>

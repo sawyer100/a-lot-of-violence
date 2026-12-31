@@ -103,3 +103,19 @@ for (const file of files) {
     });
   }
 }
+
+test("scripts that read the card give the same answer in any order", () => {
+  const readers = ["same_guy_every_time.js", "malice_aforethought.js", "historical_equipment.js", "dynamic_escalation_engine.js", "godcomplex.js", "say_something_horrible.js", "the_quiet_part.js", "youre_cooked.js"];
+  const bare = (text) => text.replace(/\n?\[DIALOGUE MODULE BUDGET:.*?\]/g, "");
+  const chat = ["He punches me. Blood runs from the wound.", "I am trapped and helpless. He threatens to kill me. I refuse to obey. We fight and I fire a shot in the bar."];
+  for (const card of ["Dominant, sadistic.", "Ruthless mafia boss with a god complex. Guarded.", "A kind baker."]) {
+    for (const file of readers) {
+      const alone = bare(run(file, chat, { card, scenario: "A rainy town." })).trim();
+      for (const other of files) {
+        if (other === file || (readers.slice(5, 7).concat(readers[1]).includes(file) && readers.includes(other))) continue;
+        const scenario = "A rainy town." + bare(run(other, chat, { card, scenario: "A rainy town." }));
+        assert.equal(bare(run(file, chat, { card, scenario })).trim(), alone, `${file} after ${other}, ${card}`);
+      }
+    }
+  }
+});

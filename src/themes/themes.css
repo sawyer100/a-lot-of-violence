@@ -47,12 +47,12 @@
 /*
  * Home, general pages and the violence modules: the hero red.
  * The bright value keeps red text readable on black. Text on the red is
- * white. Black on this red was too hard to read.
+ * black, the same as the header bar.
  */
 [data-theme='blood'] {
   --accent: var(--red);
   --accent-bright: #ff5a60;
-  --on-accent: #ffffff;
+  --on-accent: #000000;
 }
 
 /* Very Very Hostile Brutality Engine: hot industrial orange. */

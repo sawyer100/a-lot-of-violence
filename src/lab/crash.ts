@@ -35,11 +35,17 @@ const quiet = { log() {}, warn() {}, error() {}, info() {}, debug() {} }
  * Only ever give this scripts from this repository. It runs them.
  */
 export function crashTest(messages: ChatMessage[], scripts: LabScript[], card = ''): CrashReport {
-  const compiled = scripts.map((script) => ({
-    slug: script.slug,
-    run: new Function('context', 'console', script.code) as (context: unknown, console: unknown) => void,
-  }))
   const broken = new Map<string, string>()
+  const compiled = scripts.flatMap((script) => {
+    try {
+      const run = new Function('context', 'console', script.code) as (context: unknown, console: unknown) => void
+      return [{ slug: script.slug, run }]
+    } catch (error) {
+      // Bad code, or a browser that does not allow this. Say so instead of taking the page down.
+      broken.set(script.slug, error instanceof Error ? error.message : String(error))
+      return []
+    }
+  })
   const fired = new Set<string>()
   const turns: Turn[] = []
 

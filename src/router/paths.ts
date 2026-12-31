@@ -11,6 +11,8 @@ export const paths = {
   autopsy: '/autopsy',
   crash: '/crash-test',
   welder: '/welder',
+  butcher: '/butcher',
+  forge: '/forge',
   /** Opens a tool with these scripts already ticked. */
   crashWith: (slugs: string[]) => `/crash-test?scripts=${slugs.join(',')}`,
   welderWith: (slugs: string[]) => `/welder?scripts=${slugs.join(',')}`,

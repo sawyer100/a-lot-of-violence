@@ -6,9 +6,11 @@ import { findModule } from './data/modules'
 import { useTheme } from './hooks/useTheme'
 import { AboutPage } from './pages/AboutPage'
 import { AutopsyPage } from './pages/AutopsyPage'
+import { ButcherPage } from './pages/ButcherPage'
 import { CalculatorPage } from './pages/CalculatorPage'
 import { CataloguePage } from './pages/CataloguePage'
 import { CrashTestPage } from './pages/CrashTestPage'
+import { ForgePage } from './pages/ForgePage'
 import { HomePage } from './pages/HomePage'
 import { ModulePage } from './pages/ModulePage'
 import { NotFoundPage } from './pages/NotFoundPage'
@@ -60,6 +62,8 @@ export default function App() {
   else if (pathname === paths.autopsy) page = <AutopsyPage />
   else if (pathname === paths.crash) page = <CrashTestPage />
   else if (pathname === paths.welder) page = <WelderPage />
+  else if (pathname === paths.butcher) page = <ButcherPage />
+  else if (pathname === paths.forge) page = <ForgePage />
   else if (activeModule) page = <ModulePage module={activeModule} />
   else page = <NotFoundPage />
 

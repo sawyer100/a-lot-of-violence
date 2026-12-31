@@ -4,13 +4,13 @@
   top: 0;
   z-index: var(--z-header);
   background: var(--red);
-  color: #ffffff;
+  color: var(--ink);
   text-transform: uppercase;
   user-select: none;
 }
 
 .header :focus-visible {
-  outline-color: #ffffff;
+  outline-color: var(--ink);
 }
 
 /* One text size for the name, About and GitHub, and one height that the logo and the GitHub box share. */
@@ -92,7 +92,7 @@
   position: absolute;
   inset: auto 14px 14px;
   height: 3px;
-  background: #ffffff;
+  background: var(--ink);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform var(--dur) var(--ease-out);
@@ -113,7 +113,7 @@
   gap: 8px;
   height: var(--bar-box);
   padding: 0 12px;
-  border: 2px solid #ffffff;
+  border: 2px solid var(--ink);
   font-size: var(--bar-text);
   font-weight: 800;
   letter-spacing: 0.04em;
@@ -124,7 +124,7 @@
 }
 
 .repo:hover {
-  background: #ffffff;
+  background: var(--ink);
   color: var(--red);
 }
 

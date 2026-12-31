@@ -1,0 +1,132 @@
+/* Sizes and timings follow the Codrops K72 menu: 0.6s expo reveal, 15s loop. */
+.menu {
+  margin: 0;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.row {
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid var(--line-strong);
+  text-align: center;
+}
+
+.link {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: clamp(14px, 1.7vw, 26px) 20px clamp(16px, 1.9vw, 28px);
+}
+
+.job,
+.bandText {
+  font-size: clamp(2.5rem, 6vw, 6.5rem);
+  font-weight: 820;
+  font-stretch: 78%;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.blurb {
+  font-size: 1.0625rem;
+  color: #b4bdca;
+}
+
+/* The band */
+
+.band {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--red);
+  color: var(--ink);
+  pointer-events: none;
+}
+
+.wrap {
+  height: 100%;
+}
+
+.bottom .band,
+.top .wrap {
+  transform: translate3d(0, 101%, 0);
+}
+
+.top .band,
+.bottom .wrap {
+  transform: translate3d(0, -101%, 0);
+}
+
+.open .band,
+.open .wrap,
+.link:focus-visible ~ .band,
+.link:focus-visible ~ .band .wrap {
+  transform: none;
+}
+
+/* Only while it opens or closes. Switching edges while hidden has to be instant. */
+.open .band,
+.open .wrap,
+.row:not(:hover) .band,
+.row:not(:hover) .wrap,
+.link:focus-visible ~ .band,
+.link:focus-visible ~ .band .wrap {
+  transition: transform 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  height: 100%;
+  animation: flow 15s linear infinite paused;
+  will-change: transform;
+}
+
+.open .inner,
+.link:focus-visible ~ .band .inner {
+  animation-play-state: running;
+}
+
+.piece {
+  display: flex;
+  flex: none;
+  align-items: center;
+  height: 100%;
+}
+
+.bandImage {
+  width: 15vw;
+  height: 70%;
+  margin: 0 2vw;
+  border-radius: 5vw;
+  object-fit: cover;
+}
+
+@keyframes flow {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* Nothing to hover with on a phone. Pressing a row shows the band. */
+@media (hover: none) {
+  .link:active ~ .band,
+  .link:active ~ .band .wrap {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inner {
+    animation: none;
+  }
+
+  .band,
+  .wrap {
+    transition: none !important;
+  }
+}
