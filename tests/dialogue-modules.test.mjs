@@ -4,7 +4,7 @@ import fs from "node:fs";
 import vm from "node:vm";
 
 function run(file, character, messages, lastMessage) {
-  const context = { character: { scenario: "", ...character }, chat: { last_messages: messages, last_message: lastMessage } };
+  const context = { character: { scenario: "", ...character }, chat: { last_messages: messages, last_message: lastMessage ?? messages[0]?.content } };
   vm.runInNewContext(fs.readFileSync(file, "utf8"), { context, console });
   return context.character.scenario;
 }

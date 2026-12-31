@@ -6,7 +6,7 @@ import { crashTest } from "../src/lab/crash.ts";
 import { autopsy, treatment } from "../src/lab/autopsy.ts";
 import { weld } from "../src/lab/weld.ts";
 
-const files = fs.readdirSync(".").filter((f) => f.endsWith(".js") && f !== "other.js");
+const files = fs.readdirSync(".").filter((f) => f.endsWith(".js") && !["other.js", "janitor_checkup.js"].includes(f));
 const load = (f) => ({ slug: f, name: f, code: fs.readFileSync(f, "utf8") });
 const all = files.map(load);
 

@@ -23,7 +23,7 @@ const tokens = (text) => Math.ceil(text.length / 4);
 function run(files, messages, { scenario = "", lastMessage } = {}) {
   const context = {
     character: { scenario },
-    chat: { last_messages: messages.map((message) => ({ message })), last_message: lastMessage },
+    chat: { last_messages: messages.map((message) => ({ message })), last_message: lastMessage ?? messages[0] },
   };
   for (const file of [files].flat()) {
     vm.runInNewContext(fs.readFileSync(file, "utf8"), { context, console });
