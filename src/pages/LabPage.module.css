@@ -182,7 +182,8 @@
 .body {
   width: 100%;
   padding: clamp(18px, 2.5vw, 32px);
-  border: 1px solid var(--line-strong);
+  background: #ece7dc;
+  color: #14110f;
   box-shadow: 8px 8px 0 var(--accent);
   font-size: 1.0625rem;
   line-height: 1.75;
@@ -203,6 +204,19 @@
 }
 
 /* Crash test */
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-muted);
+}
+
+.swatch {
+  width: 18px;
+  height: 18px;
+  background: var(--accent);
+}
 
 .scroll {
   overflow-x: auto;
@@ -373,4 +387,15 @@
   .code {
     width: calc(100% - 8px);
   }
+}
+
+.checkup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 40px;
+  margin-top: clamp(40px, 6vw, 72px);
+  padding-top: 28px;
+  border-top: 1px solid var(--line-strong);
 }
