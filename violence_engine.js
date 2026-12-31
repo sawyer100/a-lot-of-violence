@@ -10,8 +10,43 @@
  */
 
 context.character = context.character || {};
+context.chat = context.chat || {};
 context.character.personality = context.character.personality || "";
 context.character.scenario = context.character.scenario || "";
+
+// The chat, newest message first. JanitorAI does not say which end is newest,
+// so this checks the dates, then last_message, then assumes oldest first.
+function newestFirst() {
+  const chat = context.chat || {};
+  const read = (m) => String((m && typeof m === "object" ? m.message ?? m.content ?? m.text : m) ?? "");
+  const time = (m) => (typeof m?.date === "number" ? m.date : Date.parse(m?.date));
+  const list = (Array.isArray(chat.last_messages) ? chat.last_messages : []).filter((m) => read(m).trim());
+  const latest = read(chat.last_message);
+  const first = list[0];
+  const last = list[list.length - 1];
+  let oldestFirst = true;
+  if (Number.isFinite(time(first)) && Number.isFinite(time(last)) && time(first) !== time(last)) {
+    oldestFirst = time(first) < time(last);
+  } else if (latest && read(first) === latest && read(last) !== latest) {
+    oldestFirst = false;
+  }
+  if (oldestFirst) list.reverse();
+  if (latest.trim() && read(list[0]) !== latest) list.unshift({ message: latest });
+  return list;
+}
+
+// Whole words and their endings, so "hit" does not match "white".
+const WORD_RX = {};
+function hasWord(text, term) {
+  if (!WORD_RX[term]) {
+    const safe = term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const open = /(?:intimidat|domin|interrogat)$/.test(term);
+    const body = /[a-z]e$/.test(term) ? safe.slice(0, -1) + "(?:e|es|ed|ing|er|ers|en)" : safe + "(?:[a-z]?(?:s|es|ed|ing|er|ers)|en|ens|ened|ening|ly|t|ts|ment|ments)?";
+    WORD_RX[term] = new RegExp("(?<![a-z])" + (open ? safe : body + "(?![a-z])"), "g");
+  }
+  WORD_RX[term].lastIndex = 0;
+  return WORD_RX[term].test(text);
+}
 
 const CONFIG = {
   DEBUG: false,
@@ -59,12 +94,12 @@ const ACTIONS = [
 const ACTIVATORS = ["fight","fighting","attack","violence","violent","brawl","hit","strike","grab","restrain","subdue","intimidat","threaten","dominance","struggle","assault","chokehold","takedown","pin"];
 
 function msg(m){ return ((m && m.message) ? m.message : String(m || "")).toLowerCase(); }
-function any(text, arr){ return arr.some(x => text.includes(x)); }
-function hits(text, arr){ let n=0; for(const x of arr) if(text.includes(x)) n++; return n; }
+function any(text, arr){ return arr.some(x => hasWord(text,x)); }
+function hits(text, arr){ let n=0; for(const x of arr) if(hasWord(text,x)) n++; return n; }
 function tokens(s){ return Math.ceil((s || "").length / 4); }
 
-const messages = context.chat.last_messages || [];
-const recent = messages.slice(Math.max(0,messages.length-CONFIG.HISTORY_DEPTH)).map(msg).join(" ");
+const messages = newestFirst();
+const recent = messages.slice(1,CONFIG.HISTORY_DEPTH).map(msg).join(" ");
 const latest = String(context.chat.last_message || "").toLowerCase();
 const all = recent + " " + latest;
 const activation = hits(latest,ACTIVATORS)*3 + hits(recent,ACTIVATORS);
@@ -75,7 +110,7 @@ if (activation >= CONFIG.MIN_ACTIVATION) {
     if (latest.includes(a.name.toLowerCase()) || latest.includes(a.id.replace(/_/g," "))) score += CONFIG.DIRECT_BONUS;
     // Discourage beats recently narrated by name/obvious wording, but never erase
     // a direct request for that action.
-    const repeated = a.keys.some(k => recent.includes(k) && !latest.includes(k));
+    const repeated = a.keys.some(k => hasWord(recent,k) && !hasWord(latest,k));
     if (repeated) score -= CONFIG.REPETITION_PENALTY;
     score += (10-(i%10))/100;
     return {a,score};
@@ -91,7 +126,8 @@ if (activation >= CONFIG.MIN_ACTIVATION) {
   }
 
   let block="\n[VIOLENCE/INTIMIDATION VARIETY] Keep {{char}}'s established personality, intent, competence, morality, strength, and escalation level authoritative. This is a menu of fictional action beats, not commands; never make {{char}} violent merely because this module activated. Avoid repeating the same dominance gesture or strike when another fitting beat exists.\n";
-  let used=tokens(block), emitted=[];
+  const footer="Match intensity to the existing scene; vary pacing, positioning, grappling, strikes, environmental interaction, restraint, and disengagement. Keep choreography cinematic and non-procedural.\n";
+  let used=tokens(block)+tokens(footer), emitted=[];
   for(const x of chosen){
     const line="- "+x.a.name+": "+x.a.line+".\n";
     const short="- Consider "+x.a.name+" if it fits.\n";
@@ -101,7 +137,7 @@ if (activation >= CONFIG.MIN_ACTIVATION) {
     block+=out; used+=tokens(out); emitted.push(x.a.id);
   }
   if(emitted.length){
-    block+="Match intensity to the existing scene; vary pacing, positioning, grappling, strikes, environmental interaction, restraint, and disengagement. Keep choreography cinematic and non-procedural.\n";
+    block+=footer;
     context.character.scenario += block;
   }
   if(CONFIG.DEBUG) console.log("[Violence Engine] activation="+activation+" tokens~"+tokens(block)+" emitted="+emitted.join(","));
