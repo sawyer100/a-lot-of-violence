@@ -1,5 +1,5 @@
 import raw from '../../../say_something_horrible.js?raw'
-import { createScriptSource, readSetting } from '../../utils/scriptSource'
+import { createScriptSource, readSetting, readDepth } from '../../utils/scriptSource'
 import { buildInstallSteps } from '../installFlow'
 import type { ModuleDefinition } from '../types'
 const script = createScriptSource('say_something_horrible.js', raw)
@@ -15,6 +15,7 @@ export const saySomethingHorrible: ModuleDefinition = {
     { key: 'MIN_SCORE', value: readSetting(script, 'MIN_SCORE'), meaning: 'Character-and-scene evidence required before activation.' },
     { key: 'DEBUG', value: readSetting(script, 'DEBUG'), meaning: 'Logs the activation score while testing.' },
   ],
-  steps: buildInstallSteps({ scriptName: name, marker: '[DIALOGUE INTENSITY]', testMessage: 'He threatens me again. What does he actually say this time?' }),
+  steps: buildInstallSteps({
+    depth: readDepth(script), scriptName: name, marker: '[DIALOGUE INTENSITY]', testCard: 'Sadistic, vulgar and vicious.', testMessage: 'He threatens me again. What does he actually say this time?' }),
   completeNote: 'It stays quiet unless both characterization and the current situation support harsher speech.',
 }

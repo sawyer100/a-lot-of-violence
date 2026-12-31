@@ -1,6 +1,6 @@
 
 import raw from '../../../physical_momentum_engine.js?raw'
-import { createScriptSource } from '../../utils/scriptSource'
+import { createScriptSource, readDepth } from '../../utils/scriptSource'
 import { buildInstallSteps } from '../installFlow'
 import type { ModuleDefinition } from '../types'
 
@@ -17,6 +17,7 @@ export const physicalMomentum: ModuleDefinition = {
   script,
   settings: [],
   steps: buildInstallSteps({
+    depth: readDepth(script),
     scriptName: name,
     marker: '[PHYSICAL MOMENTUM]',
     testMessage:

@@ -21,6 +21,7 @@ import { gravityStillWorks } from './gravityStillWorks'
 import { holdItThere } from './holdItThere'
 import { grudgeLedger } from './grudgeLedger'
 import { somebodyHeardThat } from './somebodyHeardThat'
+import { sameGuy } from './sameGuy'
 import { countYourBullets } from './countYourBullets'
 
 /*
@@ -34,6 +35,7 @@ import { countYourBullets } from './countYourBullets'
  *   4. Optional: give it its own accent in src/themes/themes.css and themes.ts.
  */
 export const modules: ModuleDefinition[] = [
+  sameGuy,
   historicalEquipment,
   actionVariety,
   youreCooked,

@@ -1,5 +1,5 @@
 import raw from '../../../the_quiet_part.js?raw'
-import { createScriptSource, readSetting } from '../../utils/scriptSource'
+import { createScriptSource, readSetting, readDepth } from '../../utils/scriptSource'
 import { buildInstallSteps } from '../installFlow'
 import type { ModuleDefinition } from '../types'
 const script = createScriptSource('the_quiet_part.js', raw)
@@ -15,6 +15,7 @@ export const theQuietPart: ModuleDefinition = {
     { key: 'MIN_SCORE', value: readSetting(script, 'MIN_SCORE'), meaning: 'Character-and-scene evidence required before activation.' },
     { key: 'DEBUG', value: readSetting(script, 'DEBUG'), meaning: 'Logs the activation score while testing.' },
   ],
-  steps: buildInstallSteps({ scriptName: name, marker: '[THE QUIET PART]', testMessage: 'Why did you do it? Tell me exactly what you were thinking.' }),
+  steps: buildInstallSteps({
+    depth: readDepth(script), scriptName: name, marker: '[THE QUIET PART]', testCard: 'Guarded and secretive.', testMessage: 'Why did you do it? Tell me exactly what you were thinking.' }),
   completeNote: 'It permits silence or concealment when characterization supports it; it does not force every character to become mysterious.',
 }

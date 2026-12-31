@@ -1,5 +1,5 @@
 import raw from '../../../raw_cut.js?raw'
-import { createScriptSource, readSetting } from '../../utils/scriptSource'
+import { createScriptSource, readSetting, readDepth } from '../../utils/scriptSource'
 import { buildInstallSteps } from '../installFlow'
 import type { ModuleDefinition } from '../types'
 
@@ -20,6 +20,7 @@ export const rawCut: ModuleDefinition = {
     { key: 'DEBUG', value: readSetting(script, 'DEBUG'), meaning: 'Logs what matched while you test.' },
   ],
   steps: buildInstallSteps({
+    depth: readDepth(script),
     scriptName: name,
     marker: '[RAW CUT]',
     testMessage: 'It was like a storm, like a knife, as if the air broke, as though time stopped, like a dream.',

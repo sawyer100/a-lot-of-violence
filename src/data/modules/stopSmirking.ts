@@ -1,5 +1,5 @@
 import raw from '../../../stop_fucking_smirking.js?raw'
-import { createScriptSource, readSetting } from '../../utils/scriptSource'
+import { createScriptSource, readSetting, readDepth } from '../../utils/scriptSource'
 import { buildInstallSteps } from '../installFlow'
 import type { ModuleDefinition } from '../types'
 
@@ -20,6 +20,7 @@ export const stopSmirking: ModuleDefinition = {
     { key: 'DEBUG', value: readSetting(script, 'DEBUG'), meaning: 'Logs which repeated mannerisms were detected while testing.' },
   ],
   steps: buildInstallSteps({
+    depth: readDepth(script),
     scriptName: name,
     marker: '[ANTI-CLICHE PROSE]',
     testMessage: 'He smirked again, leaned closer, then smirked as he answered with another dark chuckle.',

@@ -1,5 +1,5 @@
 import raw from '../../../youre_cooked.js?raw'
-import { createScriptSource, readSetting } from '../../utils/scriptSource'
+import { createScriptSource, readSetting, readDepth } from '../../utils/scriptSource'
 import { buildInstallSteps } from '../installFlow'
 import type { ModuleDefinition } from '../types'
 
@@ -20,6 +20,7 @@ export const youreCooked: ModuleDefinition = {
     { key: 'DEBUG', value: readSetting(script, 'DEBUG'), meaning: 'Logs the activation score while testing.' },
   ],
   steps: buildInstallSteps({
+    depth: readDepth(script),
     scriptName: name,
     marker: "[YOU'RE COOKED — SITUATIONAL DREAD]",
     testMessage: 'The assassination failed. I am trapped in the room with someone far stronger than me, with no safe way out.',

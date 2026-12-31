@@ -1,5 +1,5 @@
 import raw from '../../../malice_aforethought.js?raw'
-import { createScriptSource, readSetting } from '../../utils/scriptSource'
+import { createScriptSource, readSetting, readDepth } from '../../utils/scriptSource'
 import { buildInstallSteps } from '../installFlow'
 import type { ModuleDefinition } from '../types'
 const script = createScriptSource('malice_aforethought.js', raw)
@@ -15,6 +15,7 @@ export const maliceAforethought: ModuleDefinition = {
     { key: 'MIN_SCORE', value: readSetting(script, 'MIN_SCORE'), meaning: 'Evidence required before deliberate-intent guidance activates.' },
     { key: 'DEBUG', value: readSetting(script, 'DEBUG'), meaning: 'Logs the activation score while testing.' },
   ],
-  steps: buildInstallSteps({ scriptName: name, marker: '[MALICE AFORETHOUGHT — INTENT CONTINUITY]', testMessage: 'She has been planning revenge for days. An opportunity to betray him finally appears.' }),
+  steps: buildInstallSteps({
+    depth: readDepth(script), scriptName: name, marker: '[MALICE AFORETHOUGHT — INTENT CONTINUITY]', testMessage: 'She has been planning revenge for days. An opportunity to betray him finally appears.' }),
   completeNote: 'It reinforces deliberate motives only when the card and story already support them.',
 }

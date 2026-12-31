@@ -17,9 +17,13 @@ export interface InstallFlowOptions {
   marker: string
   /** A message that activates the module. */
   testMessage: string
+  /** Something the card has to say before the module speaks up. */
+  testCard?: string
+  /** How many messages the script reads. JanitorAI allows 1 to 10. */
+  depth: number
 }
 
-export function buildInstallSteps({ scriptName, marker, testMessage }: InstallFlowOptions): InstallStep[] {
+export function buildInstallSteps({ scriptName, marker, testMessage, testCard, depth }: InstallFlowOptions): InstallStep[] {
   return [
     {
       id: 'open',
@@ -48,6 +52,7 @@ export function buildInstallSteps({ scriptName, marker, testMessage }: InstallFl
               text: 'Pick any color theme, then name the script.',
               copy: { label: 'Script name', value: scriptName },
             },
+            `Set **${ui.messageDepth}** to **${depth}**.`,
             `Click **${ui.createScript}**.`,
           ],
         },
@@ -99,6 +104,7 @@ export function buildInstallSteps({ scriptName, marker, testMessage }: InstallFl
           items: [
             `Open **${ui.testChat}** with your character. Use **${ui.newChat}** if there is no chat yet.`,
             `Click **${ui.showDebugPanel}** at the bottom.`,
+            ...(testCard ? [{ text: 'This one needs the right card. Put this in the personality.', copy: { label: 'Personality', value: testCard } }] : []),
             {
               text: 'Send this message.',
               copy: { label: 'Test message', value: testMessage },

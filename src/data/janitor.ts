@@ -26,6 +26,7 @@ export const ui = {
   createNewScript: 'Create New Script',
   lorebookType: 'Lorebook',
   createScript: 'Create Script',
+  messageDepth: 'Message Depth',
   addEntry: 'Add Entry',
   advancedEntry: 'Advanced (Script)',
   save: 'Save',

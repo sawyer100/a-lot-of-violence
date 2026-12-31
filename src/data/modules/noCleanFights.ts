@@ -1,5 +1,5 @@
 import raw from '../../../no_clean_fights.js?raw'
-import { createScriptSource, readSetting } from '../../utils/scriptSource'
+import { createScriptSource, readSetting, readDepth } from '../../utils/scriptSource'
 import { buildInstallSteps } from '../installFlow'
 import type { ModuleDefinition } from '../types'
 
@@ -20,6 +20,7 @@ export const noCleanFights: ModuleDefinition = {
     { key: 'DEBUG', value: readSetting(script, 'DEBUG'), meaning: 'Logs the activation score and detected continuity signals while testing.' },
   ],
   steps: buildInstallSteps({
+    depth: readDepth(script),
     scriptName: name,
     marker: '[NO CLEAN FIGHTS]',
     testMessage: 'The fight has wrecked the room. I am panting, my coat is torn, and broken glass is scattered across the floor.',
