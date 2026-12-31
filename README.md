@@ -80,8 +80,17 @@ The script starts with `"use worker";`, guards writable context fields, reads `c
 | `grudge_ledger.js` | people remember what u did |
 | `somebody_heard_that.js` | bystanders notice |
 | `count_your_bullets.js` | ammo runs out |
+| `same_guy_every_time.js` | dominant and sadistic characters stop being the same guy |
 
 the first 7 and the prompts page come from [akkuns prompts](https://asd-58.gitbook.io/akkun-prompts), rewritten.
+
+## message depth
+
+set Message Depth to the `HISTORY_DEPTH` number in the script. the site shows it on every script. max is 10
+
+## is it working
+
+paste `janitor_checkup.js` as an advanced script, send a message in test chat, open the debug panel. it tells u how janitor hands over the chat
 
 ## tools
 
