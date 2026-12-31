@@ -6,6 +6,27 @@ context.chat = context.chat || {};
 context.character.scenario = context.character.scenario || "";
 context.character.personality = context.character.personality || "";
 
+// The chat, newest message first. JanitorAI does not say which end is newest,
+// so this checks the dates, then last_message, then assumes oldest first.
+function newestFirst() {
+  const chat = context.chat || {};
+  const read = (m) => String((m && typeof m === "object" ? m.message ?? m.content ?? m.text : m) ?? "");
+  const time = (m) => (typeof m?.date === "number" ? m.date : Date.parse(m?.date));
+  const list = (Array.isArray(chat.last_messages) ? chat.last_messages : []).filter((m) => read(m).trim());
+  const latest = read(chat.last_message);
+  const first = list[0];
+  const last = list[list.length - 1];
+  let oldestFirst = true;
+  if (Number.isFinite(time(first)) && Number.isFinite(time(last)) && time(first) !== time(last)) {
+    oldestFirst = time(first) < time(last);
+  } else if (latest && read(first) === latest && read(last) !== latest) {
+    oldestFirst = false;
+  }
+  if (oldestFirst) list.reverse();
+  if (latest.trim() && read(list[0]) !== latest) list.unshift({ message: latest });
+  return list;
+}
+
 const HISTORY_DEPTH = 8;
 const MAX_TOKENS = 130;
 const MIN_SCORE = 5;
@@ -41,7 +62,7 @@ function msg(m) {
   return String(m.message ?? m.content ?? m.text ?? "").toLowerCase();
 }
 const card = [context.character.personality, context.character.description || "", context.character.scenario, context.character.first_message || ""].join(" ").toLowerCase();
-const messages = Array.isArray(context.chat.last_messages) ? context.chat.last_messages.slice(0, HISTORY_DEPTH) : [];
+const messages = newestFirst().slice(0, HISTORY_DEPTH);
 const latest = msg(context.chat.last_message) || msg(messages[0]);
 const recent = messages.map(msg).filter(Boolean).join(" ");
 
@@ -50,11 +71,12 @@ const motives = ["revenge","jealous","betray","punish","humiliate","control","pr
 const motivePhrases = ["teach a lesson","make him jealous","make her jealous","make them jealous","get revenge","planned to","intended to"];
 const reluctant = ["gentle","kindhearted","pacifist","nonviolent","merciful","accidental","careless"];
 
-let score = countWords(card, intentional) * 3 + countWords(latest, motives) * 2 + countWords(recent, motives);
-score += countPhrases(recent, motivePhrases) * 2;
+const scene = countWords(latest, motives) * 2 + countWords(recent, motives) + countPhrases(recent, motivePhrases) * 2;
+let score = countWords(card, intentional) * 3 + scene;
 score -= countWords(card, reluctant) * 2;
 
-if (score >= MIN_SCORE) {
+// A scheming card is not enough. A motive has to be in play.
+if (scene > 1 && score >= MIN_SCORE) {
   const out = [
     "[MALICE AFORETHOUGHT — INTENT CONTINUITY]",
     "When this character makes a cruel, deceptive or manipulative choice, let existing motives drive it.",
