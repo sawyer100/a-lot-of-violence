@@ -14,7 +14,7 @@ import { paths } from '../router/paths'
 import { cx } from '../utils/cx'
 import { saveText } from '../utils/saveText'
 import { scriptsFromLink } from '../utils/scriptsQuery'
-import { formatSize } from '../utils/scriptSource'
+import { formatSize, readDepth } from '../utils/scriptSource'
 import styles from './LabPage.module.css'
 
 /** Joins the scripts you pick into one file. */
@@ -35,6 +35,7 @@ export function WelderPage() {
       ),
     [picked],
   )
+  const depth = Math.max(1, ...picked.map((slug) => { const found = findModule(slug); return found ? readDepth(found.script) : 1 }))
   const tokens = picked.reduce((sum, slug) => sum + (impactProfileBySlug.get(slug)?.maxTokens ?? 0), 0)
 
   return (
@@ -55,6 +56,10 @@ export function WelderPage() {
           ) : (
             <>
               <dl className={styles.stats}>
+                <div>
+                  <dt>Message Depth</dt>
+                  <dd>{depth}</dd>
+                </div>
                 <div>
                   <dt>Size</dt>
                   <dd>{formatSize(new TextEncoder().encode(code).length)}</dd>

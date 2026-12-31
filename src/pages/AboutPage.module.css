@@ -228,3 +228,27 @@
     gap: 4px;
   }
 }
+
+.depths {
+  columns: 2 260px;
+  column-gap: 48px;
+  margin: 0;
+}
+
+.depths div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 9px;
+  border-bottom: 1px solid var(--line-strong);
+  break-inside: avoid;
+}
+
+.depths a:hover {
+  color: var(--accent-bright);
+}
+
+.depths dd {
+  font-weight: 800;
+  color: var(--accent-bright);
+}

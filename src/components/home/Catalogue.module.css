@@ -245,3 +245,10 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.depth {
+  margin-top: 6px;
+  font-size: 0.875rem;
+  font-weight: 650;
+  color: var(--accent-bright);
+}
