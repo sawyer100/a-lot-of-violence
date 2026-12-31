@@ -10,6 +10,27 @@ context.character = context.character || {};
 context.chat = context.chat || {};
 context.character.scenario = context.character.scenario || "";
 
+// The chat, newest message first. JanitorAI does not say which end is newest,
+// so this checks the dates, then last_message, then assumes oldest first.
+function newestFirst() {
+  const chat = context.chat || {};
+  const read = (m) => String((m && typeof m === "object" ? m.message ?? m.content ?? m.text : m) ?? "");
+  const time = (m) => (typeof m?.date === "number" ? m.date : Date.parse(m?.date));
+  const list = (Array.isArray(chat.last_messages) ? chat.last_messages : []).filter((m) => read(m).trim());
+  const latest = read(chat.last_message);
+  const first = list[0];
+  const last = list[list.length - 1];
+  let oldestFirst = true;
+  if (Number.isFinite(time(first)) && Number.isFinite(time(last)) && time(first) !== time(last)) {
+    oldestFirst = time(first) < time(last);
+  } else if (latest && read(first) === latest && read(last) !== latest) {
+    oldestFirst = false;
+  }
+  if (oldestFirst) list.reverse();
+  if (latest.trim() && read(list[0]) !== latest) list.unshift({ message: latest });
+  return list;
+}
+
 const CONFIG = {
     DEBUG: false,
     HISTORY_DEPTH: 6,
@@ -29,22 +50,7 @@ function messageText(item) {
 }
 
 const lastMessage = messageText(context.chat.last_message);
-const history = Array.isArray(context.chat.last_messages)
-    ? context.chat.last_messages.slice()
-    : [];
-
-// JanitorAI examples have shown chronological history, while some community
-// scripts assume newest-first. Prefer timestamps or last_message when present.
-if (history.length > 1) {
-    const firstDate = Date.parse(history[0] && history[0].date);
-    const lastDate = Date.parse(history[history.length - 1] && history[history.length - 1].date);
-    if (Number.isFinite(firstDate) && Number.isFinite(lastDate)) {
-        if (firstDate > lastDate) history.reverse();
-    } else if (lastMessage && messageText(history[0]) === lastMessage &&
-               messageText(history[history.length - 1]) !== lastMessage) {
-        history.reverse();
-    }
-}
+const history = newestFirst().reverse();
 
 const messages = history.map(messageText).filter(Boolean);
 if (lastMessage) {
